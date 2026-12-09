@@ -157,8 +157,30 @@ const CATS = [
    type 'youtube'：yt 填 YouTube 影片 ID（watch?v= 後面那串），沒給 poster 就用 YouTube 縮圖；影片一律用這種
    type 'mp4'：影片檔放在 media/（目前沒有在用）
    type 'anim'：程式動畫，src 指向動畫頁面
-   dur 是片長（秒）；chapters 的時間以秒為單位；refs 的 doi 或 url 擇一 */
+   dur 是片長（秒）；chapters 的時間以秒為單位；refs 的 doi 或 url 擇一，都沒有就不顯示連結 */
 const VIDEOS = [
+  {
+    id:'cornea-retrieval', type:'youtube', yt:'PQw9o8AoZQo', cat:'surgery',
+    zh:'捐贈者角膜摘取教學', en:'Donor cornea retrieval',
+    dur:627,
+    short:'照臺灣國家眼庫 SOP，從確認捐贈者到把角鞏膜環放進保存液，走完一次原位摘取；眼球摘取只講差異。',
+    sum:'這支影片照臺灣國家眼庫標準作業程序（114 年 11 月 21 日修訂版），走完一次原位摘取（in situ corneoscleral rim excision）：誰可以摘、捐贈者能不能捐、摘取前保護角膜、到場到鋪單、結膜剪開與鞏膜切口、剪一圈、取下角鞏膜環並放進 Optisol-GS、外觀重建與交接；眼球摘取只講和原位摘取不同的地方，最後是回到眼庫之後的流程與一張整理表。SOP 沒寫、只有 EBAA 手冊寫的細節，旁白會說出處。',
+    note:'畫面為右眼的示意動畫（頭側俯視、前段切面、眼眶上視圖），不是捐贈者影像，比例不精確。實際做法以眼庫最新版 SOP 為準。',
+    tags:['角膜移植'],
+    chapters:[
+      {g:'', items:[[0,'片頭'],[10,'1　誰可以摘'],[51,'2　能不能捐'],[120,'3　摘取前保護角膜'],[157,'4　到場到鋪單'],[232,'5　結膜剪開與鞏膜切口'],[301,'6　剪一圈'],[358,'7　取下並保存'],[438,'8　外觀重建與交接'],[480,'9　眼球摘取（差異）'],[533,'10　回到眼庫之後'],[573,'11　一張表'],[614,'參考文獻']]},
+    ],
+    refs:[
+      {c:'財團法人器官捐贈移植登錄及病人自主推廣中心．臺灣國家眼庫標準作業程序（114 年 11 月 21 日「114 年度臺灣國家眼庫維運討論暨專家會議」修訂版）．臺灣國家眼庫，2026-01-02 公告．', url:'https://nebt.org.tw/zh-tw/news/detail?news_id=232'},
+      {c:'人體器官移植條例（民國 110 年 01 月 20 日修正）．全國法規資料庫', url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020024'},
+      {c:'施行器官摘取移植手術核定及管理辦法（民國 107 年 04 月 12 日修正；附表二自 106 年 04 月 12 日發布後未修正）及附表二．全國法規資料庫', url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020195'},
+      {c:'中華民國眼科醫學會．眼科專科訓練醫師眼球及角膜摘取認證考試報名簡章（109 年）：評核內容與緣由（第 1 章）'},
+      {c:'人體器官移植分配及管理辦法（民國 107 年 12 月 28 日修正）．全國法規資料庫', url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020183'},
+      {c:'Eye Bank Association of America. Medical Standards. June 2015（D1.000–E1.200）'},
+      {c:'財團法人器官捐贈移植登錄及病人自主推廣中心．潛在眼角膜捐贈者評估單（標準作業程序附件 1，114 年 11 月 21 日修訂）．臺灣國家眼庫，2026-01-02 公告．', url:'https://nebt.org.tw/zh-tw/news/detail?news_id=232'},
+      {c:'Eye Bank Association of America. Procedures Manual. June 2016（D1.600、E1.110、E1.120、E1.130）'},
+    ],
+  },
   {
     id:'cataract-scleral-tunnel', type:'youtube', yt:'6SkJ6HSJtxk', cat:'surgery',
     zh:'白內障：scleral tunnel 主切口與縫合', en:'Cataract surgery: the scleral tunnel incision and its closure',
@@ -1001,7 +1023,7 @@ function renderDetail(v){
   $('#d-refs').innerHTML = refs.map(r => {
     const href = r.doi ? 'https://doi.org/' + r.doi : r.url;
     const label = r.doi ? 'doi:' + r.doi : '連結';
-    return `<li>${esc(r.c)} <a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a></li>`;
+    return `<li>${esc(r.c)}${href ? ` <a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>` : ''}</li>`;
   }).join('');
 
   if (seek && hasCh) {
