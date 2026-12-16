@@ -95,6 +95,12 @@ svg.fig { display: block; }
 .ovl.post [stroke="#7b5a2c"] { visibility: visible; fill: #fff; stroke: #000; stroke-width: 1.3px; }
 .ovl.post [stroke="#2b5a8a"], .ovl.post [stroke="#7d6a5a"], .ovl.post [stroke="#2a2d31"] { visibility: visible; stroke: #000; }
 .ovl.post [stroke="#6b737c"] { visibility: visible; stroke: #8a8a8a; }
+/* macular hole (posterior.js st.mh, 2026-12-16): dyed ILM line in a section → black line; dyed area on the fundus → light grey; the peeled ILM
+   sheet → black line / dark grey wedges (layers darker), its outline and the peel's border → black; the hole itself is the tear's red → black */
+.ovl.post [stroke="#3a62c9"] { visibility: visible; stroke: #000; }
+.ovl.post [fill="#3a62c9"] { visibility: visible; fill: #9a9a9a; }
+.ovl.post [fill="#2f58b8"] { visibility: visible; fill: #000; }
+.ovl.post [stroke="#1d3a80"] { visibility: visible; stroke: #000; }
 
 /* anatomy / numbers sheet */
 .an { display: grid; height: 100%; gap: 3mm; }
