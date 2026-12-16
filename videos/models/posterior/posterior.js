@@ -39,6 +39,11 @@ const POSTERIOR = (() => {
     pvdGap: 3.5,                                // detached posterior hyaloid in front of the retina (示意)
     pvdEnv: 3.4,                                // the hyaloid rides over a smooth envelope of the detachment: dilation radius on the fundus chart, mm (示意)
     nearCut: 4.0,                               // wide-angle view: shaft within this distance of the viewpoint not drawn (out of focus, 示意)
+    // macular hole and the ILM round it (optional st.mh, 2026-12-16, MH video; CARD.md「黃斑裂孔」): sizes on the fundus chart, mm
+    mhMin: 0.55, mhBase: 1.0,                   // the hole's minimum diameter (mid retina inward) and base diameter on the RPE (示意: a large hole)
+    mhCuff: 0.07, mhCuffW: 0.3,                 // the hole's thickened edge: extra thickness at the edge, how far it fades (示意)
+    ilmPeel: 1.8, ilmStain: 3.0,                // radius of the ILM peel round the foveola (推算: a peel about 2 DD across, Silva 2021); radius of the stained area (示意)
+    ilmLift: 35,                                // peeled ILM still attached at its peel front, lifted toward the vitreous, degrees (示意)
   };
 
   // ---------------------------------------------------------------- outer profile 0–180° (globe/ stops at 150°): same formula and step
@@ -272,7 +277,10 @@ const POSTERIOR = (() => {
     const hya = (s, h) => { const h0 = H0(s, h); if (s < oraAt(h, ts)) return h0; const sp = hyaSp(h), R = ss(sp, sp + 5, s), B = ss(sp, sp + 1.5, s); if (!(R > 0)) return h0;
       const [fx, fy] = chartHS(h, s), he = Math.max(env(fx, fy), h0); return h0 + B * (he - h0) + R * N.pvdGap; };
     const Dp = (s, h) => { if (!dep) return 0; const ds = s - dep.s; let dh = h - dep.h; dh -= 12 * Math.round(dh / 12); const dc = dh * 30 * D2R * surfAt(dep.s).rho; return dep.depth * Math.exp(-(ds * ds + dc * dc) / (dep.w * dep.w)); };
-    const rtHS = (h, s) => { const [fx, fy] = chartHS(h, s); return rtAt(fx, fy, s, oraAt(h, ts), D); };
+    // optional st.mh (2026-12-16, MH video): a full-thickness macular hole at the foveola, its thickened edge, and the ILM round it (stained,
+    // peeled, the sheet left on the hole's edge, inverted). Without st.mh every function here is the same as before.
+    const mh = st.mh ? mhOf(st.mh) : null;
+    const rtHS = (h, s) => { const [fx, fy] = chartHS(h, s); return rtAt(fx, fy, s, oraAt(h, ts), D) + (mh ? mh.cuffAt(Math.hypot(fx, fy)) : 0); };
     // a point on the retina: frac 0 = outer (photoreceptor) side, 1 = inner (ILM) side; includes the detachment and the indentation
     const ret = (h, s, frac = 0.5) => P3(h, s, Tp(s) + chorAt(s) + H(s, h) + frac * rtHS(h, s) + Dp(s, h));
     const ret0 = (h, s, frac = 0.5) => P3(h, s, Tp(s) + chorAt(s) + frac * rtHS(h, s));          // attached, not indented
@@ -282,7 +290,31 @@ const POSTERIOR = (() => {
       const fr = (fn) => { const Q = fn(t.h, sh, 0.5), eu = unit(sub(fn(t.h, sh + 0.05, 0.5), fn(t.h, sh - 0.05, 0.5))), ec0 = unit(sub(fn(t.h + 0.005, sh, 0.5), fn(t.h - 0.005, sh, 0.5)));
         const ec = unit(sub(ec0, mul(eu, dot(ec0, eu)))); let en = unit(cross(ec, eu)); if (dot(en, Q) > 0) en = mul(en, -1); return { Q, eu, ec, en }; };
       tear = Object.assign({ sh, ts }, t, { fr: fr(ret), fr0: fr(ret0), th: rtHS(t.h, sh), ang: t.flap * D2R }); }
-    return { st, ts, D, g, rd, poly, sdf, H, H0, Dp, lev, dep, ret, ret0, rtHS, tear, flat, suck: sk, env, hyaSp, hya, bead: bd, beadH };
+    return { st, ts, D, g, rd, poly, sdf, H, H0, Dp, lev, dep, ret, ret0, rtHS, tear, flat, suck: sk, env, hyaSp, hya, bead: bd, beadH, mh };
+  }
+  // ---------------------------------------------------------------- macular hole and ILM (st.mh; CARD.md「黃斑裂孔」)
+  // o: { d, base, cuff, R, stainR, stain 0→1, peel 0→1, L, ang } — chart mm round the foveola. stain: the dye on the ILM; peel: the ILM peeled
+  // from the radius R inward (the peel front moves from R to the hole's edge r0); the peeled ILM stays attached at the front as one sheet
+  // (360°: a skirt round the hole), lifted ang° toward the vitreous (default N.ilmLift); L: the sheet trimmed to L mm; ang 180 = inverted
+  // over the hole.
+  function mhOf(o) {
+    const m = Object.assign({ d: N.mhMin, base: N.mhBase, cuff: N.mhCuff, R: N.ilmPeel, stainR: N.ilmStain, stain: 0, peel: 0, L: null, ang: null }, o);
+    m.rh = t => lerp(m.base / 2, m.d / 2, ss(0, 0.55, t)) + 0.05 * ss(0.8, 1, t);   // hole radius at depth fraction t (0 RPE side, 1 ILM side): undercut edge, rounded lip (示意)
+    m.r0 = m.rh(1);                                                                   // the hole's edge on the inner surface: the ILM ends here
+    m.cuffAt = r => m.cuff * Math.exp(-((Math.max(0, r - m.d / 2) / N.mhCuffW) ** 2));
+    m.front = lerp(m.R, m.r0, clamp(m.peel, 0, 1));                                   // ILM still on the retina from r0 to here, and beyond R
+    m.sheet = m.peel > 0 ? Math.min(m.R - m.front, m.L ?? 1e9) : 0;                   // length of the peeled sheet hanging on the front
+    m.a = (m.ang ?? N.ilmLift) * D2R;
+    m.on = r => r >= m.r0 && (r <= m.front + 1e-9 || r >= m.R);                         // ILM lying on the retina at chart radius r
+    return m;
+  }
+  // a point of the retina at chart polar (r, phi) round the foveola (phi: chart angle, 0 = toward 3 o'clock), frac as Gm.ret
+  const mhRet = (Gm, r, phi, frac = 1) => { const q = Math.max(r, 1e-6), hs = hsChart(q * Math.cos(phi), q * Math.sin(phi)); return Gm.ret(hs.h, hs.s, frac); };
+  // the peeled ILM sheet in direction phi: u mm from its attachment on the peel front (3D); lies along the outward radial direction tilted
+  // toward the vitreous by m.a (180° = folded back over the hole)
+  function mhSheet(Gm, phi, u) {
+    const m = Gm.mh, Hn = mhRet(Gm, m.front, phi), er = unit(sub(mhRet(Gm, m.front + 0.02, phi), mhRet(Gm, m.front - 0.02, phi))), n0 = mul(Hn, -1 / len(Hn)), en = unit(sub(n0, mul(er, dot(n0, er))));
+    return add(Hn, add(mul(er, u * Math.cos(m.a)), mul(en, u * Math.sin(m.a))));
   }
   // U-shaped hole in tangent coordinates (u posterior from the hinge, c across): signed distance, negative inside
   function sdU(u, c, W, L) { const r = W / 2, cx = (L - r) / 2, hx = (L - r) / 2, qx = Math.abs(u - cx) - hx, qy = Math.abs(c) - r;
@@ -374,13 +406,15 @@ const POSTERIOR = (() => {
       const c = { p, z, rho, h, s, d: W.d, rhoF: W.rhoF, T: Tp(s), ora: oraAt(h, ts) };
       c.Dp = Gm.Dp(s, h); c.dd = W.d - c.Dp;
       c.cil = s < c.ora + 0.5 ? cilTh(s - GN.spur, c.ora - GN.spur) : 0;
-      if (s > c.ora - 0.3) { const [fx, fy] = chartHS(h, s); c.fx = fx; c.fy = fy; c.ch = chorAt(s); c.H = Gm.H(s, h); c.Hb = Gm.beadH ? Gm.beadH(s, h) : 0; c.rt = rtAt(fx, fy, s, c.ora, D); c.dq = discQ(D, p).q; }
+      if (s > c.ora - 0.3) { const [fx, fy] = chartHS(h, s); c.fx = fx; c.fy = fy; c.ch = chorAt(s); c.H = Gm.H(s, h); c.Hb = Gm.beadH ? Gm.beadH(s, h) : 0; c.rt = rtAt(fx, fy, s, c.ora, D); c.dq = discQ(D, p).q; if (Gm.mh) c.rt += Gm.mh.cuffAt(Math.hypot(fx, fy)); }
       else { c.ch = 0; c.H = 0; c.Hb = 0; c.rt = 0; c.dq = 9; }
       // the tear frame (detached position)
       if (T) { const q = sub(p, T.fr.Q); c.tu = dot(q, T.fr.eu); c.tc = dot(q, T.fr.ec); c.tn = dot(q, T.fr.en); }
       return c; };
     const Wg = c => ({ s: c.s, d: c.dd, T: c.T, c: 1e3, gap: 0, m: { z: c.z, rho: c.rho } });
-    const innerD = c => c.s < c.ora ? c.T + Math.max(0, c.cil ?? 0) : c.dq < 1 ? c.T + c.ch + 0.25 - 0.45 * Math.max(0, 1 - c.dq * 1.6) : c.T + c.ch + c.H + c.rt;
+    // macular hole (st.mh): > 0 inside the hole at the point's depth in the retina (the cavity reaches down to the RPE there)
+    const MH = Gm.mh, mhIn = c => { if (!MH || c.fx === undefined) return -9; const r = Math.hypot(c.fx, c.fy); if (r > MH.base) return -9; return MH.rh(clamp((c.dd - c.T - c.ch - c.H) / c.rt, 0, 1)) - r; };
+    const innerD = c => c.s < c.ora ? c.T + Math.max(0, c.cil ?? 0) : c.dq < 1 ? c.T + c.ch + 0.25 - 0.45 * Math.max(0, 1 - c.dq * 1.6) : c.T + c.ch + c.H + (mhIn(c) > 0 ? 0 : c.rt);
     const hole = c => T && Math.abs(c.tn) < 1.2 && Math.abs(c.tu) < 4 ? sdU(c.tu, c.tc, T.w, T.L) : 9;
     const cav = c => Math.max(innerD(c) - c.dd, c.z - HYF.zh(c.rho));
     const capsule = (p, a, b, r) => segDist(p, a, b) - r;
@@ -395,7 +429,7 @@ const POSTERIOR = (() => {
       choroid: c => c.s < c.ora ? 1 : Math.max(c.T - c.dd, c.dd - c.T - c.ch, 0.92 - c.dq),
       srf: c => c.s < c.ora || c.H - c.Hb < 0.002 ? 1 : Math.max(c.T + c.ch + c.Hb - c.dd, c.dd - c.T - c.ch - c.H, 1 - c.dq),
       bead: c => !(c.Hb > 0.002) ? 1 : Math.max(c.T + c.ch - c.dd, c.dd - c.T - c.ch - c.Hb, 1 - c.dq),            // PFCL left under the retina (st.bead)
-      retina: c => c.s < c.ora ? 1 : Math.max(c.T + c.ch + c.H - c.dd, c.dd - c.T - c.ch - c.H - c.rt, 1 - c.dq, -hole(c)),
+      retina: c => c.s < c.ora ? 1 : Math.max(c.T + c.ch + c.H - c.dd, c.dd - c.T - c.ch - c.H - c.rt, 1 - c.dq, -hole(c), mhIn(c)),
       flap: c => { if (!T || Math.abs(c.tu) > 4 || Math.abs(c.tn) > 4) return 1; const a = T.ang, u = c.tu * Math.cos(a) + c.tn * Math.sin(a), n = -c.tu * Math.sin(a) + c.tn * Math.cos(a); return Math.max(sdU(u, c.tc, T.w, T.L), Math.abs(n) - T.th / 2); },
       onh: c => c.dq > 1 ? 1 : Math.max(c.dd - (c.T + c.ch + 0.25 - 0.45 * Math.max(0, 1 - c.dq * 1.6)), 0.25 - c.dd, c.dq - 1),   // nerve head in the disc and the scleral canal, cup (示意)
       nerve: c => { if (c.dq > 1.9 || c.dd > 0.3) return 1; const p = c.p, dir = D.u, t = -dot(p, dir) + D.R, ax = sub(p, mul(dir, dot(p, dir))); return Math.max(len(ax) - (1.6 + 0.12 * clamp(-c.dd, 0, 3)), c.dd - 0.3, -c.dd - 9); },
@@ -418,7 +452,8 @@ const POSTERIOR = (() => {
       vb: c => { if (c.s > vbPostAt(c.h, ts) + 0.5 || c.s < vbAntAt(c.h, ts) - 0.5) return 1; const e = c.dd - innerD(c);
         return Math.max(f.gel(c), e - 1.2, vbAntAt(c.h, ts) - c.s, c.s - vbPostAt(c.h, ts)); },
       pfcl: c => st.pfcl > 0 ? Math.max(cav(c), -dot(c.p, g) - lev.pfcl) : 1,
-      gas: c => st.gas > 0 ? Math.max(cav(c), lev.gas + dot(c.p, g)) : 1,
+      // all air (gas 1) with a macular hole: the hole lies below the lowest voxel of the level computation, so it is filled outright (st.mh only)
+      gas: c => st.gas > 0 ? Math.max(cav(c), MH && st.gas >= 1 ? -1 : lev.gas + dot(c.p, g)) : 1,
       cannula: c => { let m = 1; for (const t of TR) { if (!(t.ins > 0) || t.out >= 1) continue; const tip = t.ins < 1 ? add(t.entry, mul(t.tdir, (t.Tw / Math.sin(t.ang * D2R) + 0.4) * t.ins)) : t.tip;
           if (t.ins < 1) { m = Math.min(m, capsule(c.p, t.entry, tip, 0.32)); continue; }
           m = Math.min(m, Math.max(capsule(c.p, t.base, t.tip, N.cannula / 2), -capsule(c.p, t.base, t.tip, N.cannula / 2 - 0.08) - (t.inst ? 0 : 1))); } return m; },
@@ -438,6 +473,7 @@ const POSTERIOR = (() => {
     gas: '#ffffff', gasS: '#4a6a8c', pfcl: '#d9ccf0', pfclS: '#6f58a3', onh: '#f1ddc6', onhS: '#c49f7f', nerve: '#efe2cf', nerveS: '#b7a185',
     cannula: '#8b97a3', cannulaS: '#4f5b66', hub: '#3a6db3', hubS: '#22477d', inst: '#a6aeb6', instS: '#59626b', dep: '#6b737c', depS: '#3c434a',
     ta: '#ffffff', taS: '#8b9399', laser: '#f7f1df', laserS: '#7b5a2c', light: '#fff4b8',
+    ilm: '#9c5f57', stain: '#3a62c9', sheet: '#2f58b8', sheetS: '#1d3a80', mh: '#c8361f',   // ILM (unstained line), dye, peeled ILM sheet, hole (示意 colours; print.css promotes them)
   };
 
   // ---------------------------------------------------------------- section through any plane (marching squares, as globe/)
@@ -467,6 +503,7 @@ const POSTERIOR = (() => {
       anc('srf', P3(T.h, T.sh + 2.5, Tp(T.sh + 2.5) + chorAt(T.sh + 2.5) + Gm.H(T.sh + 2.5, T.h) * 0.5)); }
     for (const t of troc(Gm)) { anc('troc_' + t.id, t.entry); anc('cannulaTip_' + t.id, t.tip); if (t.cjC) anc('cj_' + t.id, t.cjC); }
     if (Gm.bead) { const b = Gm.bead; anc('bead', P3(b.h, b.s, Tp(b.s) + chorAt(b.s) + b.ht / 2)); }   // the bead's centre (half its height above the RPE)
+    const mhLines = Gm.mh && pl.kind === 'meridian' && !(pl.O[0] || pl.O[1] || pl.O[2]) ? mhSection(Gm, pl, anc) : '';
     if (Gm.dep) { anc('dep', Gm.ret(Gm.dep.h, Gm.dep.s, 1)); anc('depressor', P3(Gm.dep.h, Gm.dep.s, Gm.dep.depth - GN.conj - 0.9 - 2.5)); }
     for (const [i, ins] of (st.inst || []).entries()) { const I = instGeom(Gm, ins); anc('inst' + i, I.tip); }
     // fluid surfaces: the interface line in this plane (intersection with the level plane), clipped to the cavity
@@ -476,6 +513,7 @@ const POSTERIOR = (() => {
       if (pts.length > 1) { A[name + 'A'] = pts[0]; A[name + 'B'] = pts[pts.length - 1]; } };
     if (st.gas > 0) lineOf(Gm.lev.gas, 'gasLine'); if (st.pfcl > 0) lineOf(Gm.lev.pfcl, 'pfclLine');
     if (!opt.noTissue) { // laser marks near the plane, instrument details
+      o.push(mhLines);
       for (const sp of laserSpots(Gm)) { const off = Math.abs(dot(sub(sp.p, pl.O), unit(cross(pl.U, pl.V)))); if (off < 0.25) { const q = toPl(sp.p); o.push(`<circle cx="${q[0].toFixed(3)}" cy="${q[1].toFixed(3)}" r="0.12" fill="${C.laser}" stroke="${C.laserS}" stroke-width="0.8" ${NS}/>`); } }
       for (const ins of (st.inst || [])) { const I = instGeom(Gm, ins), off = Math.abs(dot(sub(I.tip, pl.O), unit(cross(pl.U, pl.V))));
         if (I.kind === 'light' && off < 1.5) { const q = toPl(I.tip); o.push(`<circle cx="${q[0].toFixed(3)}" cy="${q[1].toFixed(3)}" r="0.45" fill="${C.light}" opacity="0.8"/>`); }
@@ -483,6 +521,29 @@ const POSTERIOR = (() => {
       for (const t of troc(Gm)) if (t.out >= 1) { const a = toPl(t.entry), b = toPl(add(t.entry, mul(t.tdir, t.Tw / Math.sin(t.ang * D2R)))), off = Math.abs(dot(sub(t.entry, pl.O), unit(cross(pl.U, pl.V))));
         if (off < 1) o.push(`<path d="M${F(a)}L${F(b)}" stroke="#7d6a5a" stroke-width="1.4" ${NS}/>`); } }
     return { svg: o.join(''), A, plane: pl, Gm };
+  }
+  // macular hole in a meridional section through the foveola (st.mh): the ILM on the retina (stained or not), the peeled sheet on both sides,
+  // and anchors: mh (the hole, on the RPE), mhR / mhL (the hole's edge on the inner surface), cuffR, ilmR / ilmL (ILM on the retina),
+  // peelR / peelL (the peel's outer border), sheetR / sheetL (middle of the sheet), sheetTipR / sheetTipL (its free end), stainR (dyed ILM)
+  function mhSection(Gm, pl, anc) {
+    const m = Gm.mh, [cx, cy] = clockDir(pl.h), phiR = Math.atan2(cy, cx), o = [], toPl = p => G.toPlane(pl, p);
+    const line = (pts, col, w) => pts.length > 1 ? `<path d="M${pts.map(p => F(toPl(p))).join('L')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${NS}/>` : '';
+    const rMax = Math.max(m.stainR, m.R) + 1.5;
+    for (const [k, phi] of [['R', phiR], ['L', phiR + Math.PI]]) {
+      // ILM lying on the retina: runs of radii where it is on; drawn dyed inside stainR (stain > 0), else as the thin unstained line
+      let run = [], dyed = null; const flush = () => { if (run.length > 1) o.push(dyed ? line(run, C.stain, 1.8) : line(run, C.ilm, 0.8)); run = []; };
+      for (let r = m.r0; r <= rMax + 1e-9; r += 0.01) { const on = m.on(r), dy = m.stain > 0 && r <= m.stainR;
+        if (!on || dy !== dyed) { if (run.length && on && dy !== dyed) { const last = run[run.length - 1]; flush(); run = [last]; } else flush(); }
+        dyed = dy; if (on) run.push(mhRet(Gm, r, phi, 1)); }
+      flush();
+      if (m.sheet > 0) { const q = []; for (let u = 0; u <= m.sheet + 1e-9; u += Math.min(0.01, m.sheet / 4)) q.push(mhSheet(Gm, phi, u)); o.push(line(q, C.sheetS, 2.0));
+        anc('sheet' + k, mhSheet(Gm, phi, m.sheet / 2)); anc('sheetTip' + k, mhSheet(Gm, phi, m.sheet)); }
+      anc('mh' + k, mhRet(Gm, m.r0, phi, 1)); anc('peel' + k, mhRet(Gm, m.R, phi, 1));
+      const rOn = m.peel > 0 ? (m.front - m.r0 > 0.2 ? (m.r0 + m.front) / 2 : m.R + 0.6) : Math.min(m.R, m.r0 + 0.8);
+      anc('ilm' + k, mhRet(Gm, rOn, phi, 1)); }
+    anc('mh', mhRet(Gm, 0, 0, 0)); anc('cuffR', mhRet(Gm, m.d / 2 + 0.12, phiR, 1));
+    if (m.stain > 0) anc('stainR', mhRet(Gm, Math.min(m.stainR - 0.3, m.peel > 0 ? m.R + 0.6 : m.R), phiR, 1));
+    return o.join('');
   }
   function sectionTissue(Gm, pl, win, step) {
     const f = makeCtx(Gm), st = Gm.st, nx = Math.ceil(win.w / step) + 1, ny = Math.ceil(win.h / step) + 1, CT = new Array(nx * ny);
@@ -583,6 +644,21 @@ const POSTERIOR = (() => {
     o.push(`<path d="${path(dOut, true)}" fill="#f2c9a0" stroke="#d99a6a" stroke-width="1" ${NS}/>`);
     const cup = []; for (let k = 0; k <= 48; k++) { const a = 2 * Math.PI * k / 48; cup.push(chartPos(dc[0] + 0.3 * D.a * 2 * Math.cos(a), dc[1] + 0.3 * D.b * 2 * Math.sin(a), 1)); }
     o.push(`<path d="${path(cup, true)}" fill="#fbebd6" opacity="0.9"/>`); A.disc = proj(chartPos(dc[0], dc[1], 1)); A.discTop = proj(chartPos(dc[0], dc[1] + D.b, 1));
+    // macular hole (st.mh): the dyed ILM (over the vessels: the ILM is the innermost layer), the peel's border, the hole on the RPE, the peeled
+    // sheet as thin wedges round the circle (overlapping wedges darker: the inverted sheet lies in layers), its outline. Anchors: mh, mhEdge,
+    // stain, peel, sheet, sheetTip (toward 1:30)
+    if (Gm.mh) { const m = Gm.mh, circP = (r, frac = 1, n = 96) => { const pts = []; for (let k = 0; k <= n; k++) { const a = 2 * Math.PI * k / n; pts.push(mhRet(Gm, r, a, frac)); } return pts; };
+      const at = (r, frac = 1) => mhRet(Gm, r, Math.atan2(clockDir(1.5)[1], clockDir(1.5)[0]), frac);
+      if (m.stain > 0) o.push(`<path d="${path(circP(m.stainR), true)}${m.peel > 0 ? path(circP(m.R), true) + (m.front - m.r0 > 0.005 ? path(circP(m.front), true) : '') : ''}${path(circP(m.r0), true)}" fill="${C.stain}" fill-rule="evenodd" opacity="${(0.45 * clamp(m.stain, 0, 1)).toFixed(2)}"/>`);
+      if (m.peel > 0) o.push(`<path d="${path(circP(m.R), true)}" fill="none" stroke="${C.sheetS}" stroke-width="1.1" stroke-dasharray="3 2" ${NS}/>`);
+      o.push(`<path d="${path(circP(m.d / 2, 0), true)}" fill="${C.mh}" stroke="#7e1c10" stroke-width="0.8" ${NS}/>`);
+      if (m.sheet > 0) { const n = 72, W = [];
+        for (let k = 0; k < n; k++) { const a0 = 2 * Math.PI * k / n, a1 = 2 * Math.PI * (k + 1) / n, q = [mhSheet(Gm, a0, 0), mhSheet(Gm, a1, 0), mhSheet(Gm, a1, m.sheet), mhSheet(Gm, a0, m.sheet)].map(proj);
+          if (q.every(Boolean)) W.push(`<path d="M${q.map(F).join('L')}Z" fill="${C.sheet}" opacity="0.4"/>`); }
+        const tip = []; for (let k = 0; k <= n; k++) tip.push(mhSheet(Gm, 2 * Math.PI * k / n, m.sheet));
+        o.push(W.join('') + `<path d="${path(tip, true)}" fill="none" stroke="${C.sheetS}" stroke-width="1" ${NS}/>`);
+        const a15 = Math.atan2(clockDir(1.5)[1], clockDir(1.5)[0]); A.sheet = proj(mhSheet(Gm, a15, m.sheet / 2)); A.sheetTip = proj(mhSheet(Gm, a15, m.sheet)); }
+      A.mh = proj(mhRet(Gm, 0, 0, 0)); A.mhEdge = proj(at(m.r0)); A.peel = proj(at(m.R)); if (m.stain > 0) A.stain = proj(at(m.peel > 0 ? (m.R + m.stainR) / 2 : m.R)); }
     // retinal detachment: grey-white elevated retina (示意 colour), its border
     if (Gm.poly && Gm.rd.amt > 0) { const bd = densify(Gm.poly, 0.3).map(p => { const hs = hsChart(p[0], p[1]), ora = oraAt(hs.h, ts); return hs.s < ora ? pos(hs.h, ora, 1) : pos(hs.h, hs.s, 1); });
       const dpath = path(bd, true); o.push(`<clipPath id="${id}_rd"><path d="${dpath}"/></clipPath>`);
@@ -759,6 +835,6 @@ const POSTERIOR = (() => {
 
   return { N, C, G, K, LENS, IRIS, HYF, CASE_RD, CASE, PRESET, DISC, P3, N3, surfAt, wallOf, phiOfS, sOfPhi, Tp, chorAt, rtAt, oraAt, vbAntAt, vbPostAt, cilTh, anat, clockName,
     chartHS, hsChart, chart3, rpeAt, discQ, discOutline, geom, gravity, levels, fracAbove, voxels, cavity0, troc, trocarsFor, instGeom, instTip, makeCtx, section, fundus, wide, wideMap, ext, head, headPlane, headIcon,
-    orient, laserSpots, coverFraction, uOutline, sdU, flapPt, onRetina, tanPt, keyPoints, segDist, PLICATA_END, S_EQ, S_MID, S_POLE };
+    orient, laserSpots, coverFraction, uOutline, sdU, flapPt, onRetina, tanPt, keyPoints, segDist, mhOf, mhRet, mhSheet, PLICATA_END, S_EQ, S_MID, S_POLE };
 })();
 if (typeof module !== 'undefined') module.exports = POSTERIOR;

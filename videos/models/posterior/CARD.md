@@ -7,6 +7,7 @@
   - 解剖：沿用 `globe/` 的眼球往後延伸到後極：鞏膜（後段變厚）、ciliary body（pars plicata／pars plana）、ora、脈絡膜、視網膜（依位置的厚度）、vitreous base、玻璃體與後玻璃體、視盤與視神經、黃斑／fovea／foveola、水晶體（華人有晶體眼）與散瞳的虹膜、zonule（示意）。
   - 病變：RRD（以鐘點與眼底位置描述範圍，bullous）、horseshoe tear（U 形裂孔、被玻璃體拉起的瓣）。
   - 手術：PVD、TA、core vitrectomy 與周邊 shaving、三個 trocar（插入、拔除後的斜隧道）、vitrector／light pipe／laser probe、PFCL 注射針與吸液體的針（示意，畫成一般的桿）、infusion 尖端位置（含錯位示範）、壓鞏膜、PFCL、氣液交換、氣體、視網膜下殘留的 PFCL 小珠子（示意）、雷射點、病人頭位。
+- 已做（2026-12-16）：黃斑裂孔的 23G PPV＋360° inverted ILM flap＋空氣（`videos/src/mh-ppv-inverted-flap/`，先做三張列印單）。選用的 `st.mh`，見「黃斑裂孔」；沒有 `st.mh` 時畫面和之前完全一樣（RRD 影片參考圖 0.000%）。
 - 還沒做（之後的影片要用時再加）：
   - scleral buckle、pneumatic retinopexy、IVI、PRP。
   - 矽油（比水輕、和氣體不同的界面張力）、chandelier、接觸式廣角鏡片、flute needle（有被動排液的針，目前只有不分種類的 `needle` 桿）。
@@ -160,7 +161,7 @@
   - 待決定：要不要把 `globe/` 改成 Li 2025。改的話，要重做受影響的參考圖，並確認 zone II 與 pars plana 的旁白沒有變。
 - **玻璃體腔體積**：見數值表（模型比 Zhou 2020 迴歸大 14%，仍在 de Santana 2020 的一個標準差內）。
 
-## 必寫的檢查（`check.js`，47 條、163 個判斷）
+## 必寫的檢查（`check.js`，53 條、181 個判斷）
 每條都拿畫出來的東西（組織函數、視角的定位點、3D 點）和這裡寫死的文獻數字、病例或旁白比，不拿模型自己的參數比對自己。
 - 解剖（A1–A12）：
   - ora：顳、鼻與 12 點，從畫出的視網膜與脈絡膜起點量。
@@ -204,6 +205,23 @@
   - 改法是對 `posterior.js`、`views.js` 的文字替換，或改旁白文字；替換的字串必須剛好出現一次，否則 selftest 失敗。
   - 例：ora 改回 6.2、ora 沿上下內插、眼底圖左右翻、廣角畫成術者坐 6 點、inverter 關只左右翻、剝離從 10:30 開始、剝離的舌頭蓋到 fovea、瓣只拉起 40°、拿掉瓣上的玻璃體、後玻璃體留在貼平時的位置（貼在鼓起上）、後玻璃體跟著目前的視網膜起伏、鼓起處的玻璃體殼被切掉、後玻璃體在 vitreous base 裡就分開、trocar 7.5 mm、左眼 infusion 放 7:30、器械不經 trocar、vitrector 伸到對側 vitreous base（碰水晶體）、凹陷偏 1 個鐘點、凹陷往外凸、PFCL 浮在上面、液面歪、坐正時重力往上、雷射少了後半圈、雷射打在剝離的視網膜上、PFCL 小珠子不抬高視網膜、小珠子畫成視網膜下液、廣角的小珠子偏 1 個鐘點、旁白寫成「略偏左」。
   - `node check.js --no-selftest` 只跑檢查（約 6 秒）；含 selftest 約 30 秒。
+
+## 黃斑裂孔（選用 `st.mh`，2026-12-16）
+給黃斑裂孔手術用：全層裂孔、ILM 染色、360° 剝 ILM 但留一圈連在洞緣、修短、翻過來蓋住洞。尺寸都在眼底圖座標（以 foveola 為中心、沿視網膜的 mm）。
+- 參數 `mh: { d, base, cuff, R, stainR, stain, peel, L, ang }`：
+  - `d`、`base`：洞最窄處與 RPE 處的直徑（預設 0.55、1.0 mm，示意：一個 large hole）。洞緣往內凹（undercut），內面有圓唇（示意）。
+  - `cuff`：洞緣增厚（預設 0.07 mm，0.3 mm 內漸消，示意）。
+  - `R`：剝 ILM 的半徑（預設 1.8 mm，推算：原始技術「繞著洞剝約 2 DD」〔Silva 2021，轉述 Michalewska 2010〕讀成剝除範圍的直徑約 2 DD；DD 用本模型視盤的平均直徑 1.84 mm）。原文沒寫是直徑還是半徑，旁白與列印單只寫「約 2 DD」，不寫 mm。
+  - `stainR`：染色範圍半徑（預設 3.0 mm，示意）；`stain` 0→1：染色深淺。
+  - `peel` 0→1：剝的進度，剝除前緣從 `R` 往洞緣走；剝起來的 ILM 仍連在前緣，往玻璃體側翹起 `N.ilmLift` 35°（示意）。
+  - `L`：修短後剩下的長度（預設不修）；`ang`：翻的角度（預設 35°，176°＝幾乎平貼、翻過來蓋在洞上）。
+- 液體：仰躺時洞在玻璃體腔最低的格點之下，所以 `gas` 1 時另外規定洞裡也是空氣（只在有 `st.mh` 時；RRD 的畫面不受影響）。PFO 用既有的 `pfcl`。
+- 畫法：
+  - 切面：只在經 foveola 的子午切面畫 ILM（染色的藍粗線、沒染的細線）與剝起來的 ILM（深藍粗線）；定位點 `mh`、`mhR`／`mhL`、`cuffR`、`ilmR`／`ilmL`、`peelR`／`peelL`、`sheetR`／`sheetL`、`sheetTipR`／`sheetTipL`、`stainR`。
+  - 眼底圖與廣角：染色範圍（半透明藍）、剝除邊界（虛線）、洞（紅）、剝起來的 ILM（72 片扇形）；定位點 `mh`、`mhEdge`、`peel`、`stain`、`sheet`、`sheetTip`。
+  - 列印的灰階：染色的藍線印黑、藍色面印灰、剝起來的 ILM 印黑（`videos/tools/print/print.css`）。
+- 檢查（M1–M6）：洞在 foveola 上（組織、切面、眼底圖、廣角一致）；最窄處 > 400 µm 且 RPE 處較寬（Ghoraba 2023）；剝完後洞緣與剝除邊界之間沒有染色的 ILM，邊界在眼底圖與切面兩側都在 1.8 mm；翻過來的 ILM 蓋住洞、離根部高度 0.1 mm 內（平貼，不是立起來）；右眼 infusion 在 7:30 inferotemporal、廣角方位對；空氣填滿洞、PFO 蓋住洞與翻過來的 ILM。selftest 加 10 個故意改錯（例：洞偏離 foveola 0.6 mm、洞只有 300 µm、ILM 沒剝下來、只翻到 120°、右眼 infusion 放成 inferonasal、空氣進不了洞）。
+- 還沒做：OCT 分層的黃斑放大、外層的 ellipsoid zone、flap 塞進洞裡（insertion）、temporal flap、OVD（Amvisc）、長眼軸與 staphyloma（本例高度近視，眼軸沒有建模）。
 
 ## 已知的坑（2026-11-12 做的時候踩到的）
 - **剝離沿法線往內移會讓東西變小**：bullous 處視網膜離中心近 3 mm，用（鐘點、距角膜緣）定義的裂孔會縮小 25%。裂孔、瓣、雷射點改用瓣根部的切平面座標（mm）定義，再投回視網膜（阻尼牛頓法），大小在剝離與貼平時都一樣。

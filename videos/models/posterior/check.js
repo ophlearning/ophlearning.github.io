@@ -46,6 +46,12 @@ const LIT = {
   pvdGap: 3.5, pvdRise: 5,                // 示意 (CARD.md): with a PVD the hyaloid lies 3.5 mm in front of the retina, reached 5 mm behind the vitreous base
 };
 const CASE = { eye: 'OS', tear: 11, rdFrom: 11.5, rdTo: 5 };   // 病例 (spec.md, 2026-11-12)
+// macular hole (st.mh, 2026-12-16, videos/src/mh-ppv-inverted-flap): literature and case numbers (CARD.md「黃斑裂孔」)
+const MHL = {
+  large: 0.4,                             // Ghoraba 2023 (Cochrane): a large hole is > 400 µm at its narrowest point; Michalewska 2010 enrolled such holes
+  peelR: 1.8,                             // 推算 (CARD.md「黃斑裂孔」): peel 'approximately 2 disc diameters around the hole' (Silva 2021, 轉述) read as its diameter; DD 1.84 mm (the model's disc)
+  infOD: 7.5,                             // 病例 (spec.md 2026-12-16): right eye, infusion inferotemporal
+};
 const oraLit = (h, eye = 'OS') => { const ts = eye === 'OS' ? 1 : -1; return (LIT.oraT + LIT.oraN) / 2 + (LIT.oraT - LIT.oraN) / 2 * clockDir(h)[0] * ts; };   // smooth between clock hours (示意)
 
 // ---------------------------------------------------------------- the checks
@@ -348,6 +354,59 @@ def('N1', (P, ok, V, NARR) => { const say = (id, re) => { const s = NARR.find(x 
     ['6-2', /浮在上面/, 'E2'], ['8-1', /會浮到眼內最高的地方/, 'E2'], ['8-1', /坐正或頭抬高，氣泡就蓋得到它/, 'E4'], ['8-1', /要避免平躺/, 'E5'], ['9', /左眼的 11 點，在畫面下方略偏右/, 'B3']])
     ok(say(id, re), `narration ${id} says 「${re.source.replace(/\\/g, '')}」 (checked by ${what})`); });
 
+// ---------------------------------------------------------------- macular hole (st.mh, 2026-12-16)
+const MHST = { eye: 'OD', pvd: 1, vit: { cut: 1 } }, mhst = o => Object.assign({}, MHST, { mh: o });
+// the hole sits on the foveola: drawn tissue (no retina at the foveola at mid depth, retina 1 mm away), and the hole's anchor in the
+// section (9–3 and 12–6), the fundus chart and the wide view is the fovea's anchor of the same view
+def('M1', (P, ok) => { const st = mhst({}), Gm = P.geom(st), f = P.makeCtx(Gm), mid = r => P.mhRet(Gm, r, 0, 0.5);
+  ok(!inside(f, 'retina', mid(0)) && inside(f, 'retina', mid(1.0)) && inside(f, 'retina', P.mhRet(Gm, 1.0, Math.PI, 0.5)), 'no retina at the foveola, retina 1 mm nasal and temporal (full-thickness hole on the foveola)');
+  for (const h of [9, 12]) { const A = P.section({ st, plane: G.planes.meridian(h), win: { x: 0, y: 0, w: 1, h: 1 }, noTissue: true }).A;
+    ok(Math.abs(A.mh[0] - A.fovea[0]) < 0.01 && Math.abs(A.mhR[0] + A.mhL[0]) < 0.01, `section ${h}–${(h + 5) % 12 + 1}: hole centred on the fovea (x ${A.mh[0].toFixed(3)}), edges symmetric`); }
+  const fd = P.fundus({ st }).A, wd = P.wide({ st }).A;
+  ok(Math.hypot(fd.mh[0] - fd.fovea[0], fd.mh[1] - fd.fovea[1]) < 0.02 && Math.hypot(wd.mh[0] - wd.fovea[0], wd.mh[1] - wd.fovea[1]) < 0.02, 'fundus chart and wide view: the hole on the fovea'); });
+// the hole's size measured on the drawn retina along the 9–3 line: narrowest gap > 400 µm (a large hole, Duker 2013) and wider at the base
+// (the edges overhang the base, 示意 shape)
+def('M2', (P, ok) => { const Gm = P.geom(mhst({})), f = P.makeCtx(Gm);
+  const gap = t => { let a = 0, b = 0; while (a < 1.5 && !inside(f, 'retina', P.mhRet(Gm, a, 0, t))) a += 0.002; while (b < 1.5 && !inside(f, 'retina', P.mhRet(Gm, b, Math.PI, t))) b += 0.002; return a + b; };
+  const w = []; for (let t = 0.04; t <= 0.96; t += 0.04) w.push(gap(t)); const mn = Math.min(...w);
+  ok(mn > MHL.large, `narrowest width of the hole ${(mn * 1000).toFixed(0)} µm > ${MHL.large * 1000} (large, Ghoraba 2023)`);
+  ok(gap(0.04) > mn + 0.2, `base ${(gap(0.04) * 1000).toFixed(0)} µm wider than the narrowest ${(mn * 1000).toFixed(0)} µm (overhanging edges, 示意)`); });
+// the ILM peel: the dyed ILM line drawn in the 9–3 section is gone between the hole's edge and the peel border once peeled (and there before);
+// the peel border lies MHL.peelR from the foveola on the fundus chart and in the section on both sides
+def('M3', (P, ok) => { const pl = G.planes.meridian(9), win = { x: -3, y: 9.5, w: 6, h: 2 };
+  const dyed = st => { const r = P.section({ st, plane: pl, win, step: 0.2 }), xs = [];
+    for (const m of r.svg.matchAll(/<path d="([^"]+)" fill="none" stroke="#3a62c9"/g)) for (const q of m[1].matchAll(/(-?[\d.]+) (-?[\d.]+)/g)) xs.push(+q[1]); return { xs, A: r.A }; };
+  const pre = dyed(mhst({ stain: 1 })), post = dyed(mhst({ stain: 1, peel: 1 })), a = post.A.mhR[0] + 0.05, b = post.A.peelR[0] - 0.05;
+  ok(pre.xs.some(x => Math.abs(x) > a && Math.abs(x) < b), 'before the peel: dyed ILM drawn between the hole and the peel border');
+  ok(post.xs.length > 0 && !post.xs.some(x => Math.abs(x) > a && Math.abs(x) < b), 'after the peel: no ILM drawn between the hole and the peel border');
+  const fd = P.fundus({ st: mhst({ stain: 1, peel: 1 }) }).A, rr = Math.hypot(fd.peel[0] - fd.mh[0], fd.peel[1] - fd.mh[1]);
+  ok(near(rr, MHL.peelR, 0.05), `fundus chart: peel border ${rr.toFixed(2)} mm from the foveola (${MHL.peelR})`);
+  const Gm = P.geom(mhst({ stain: 1, peel: 1 })), arc = phi => { let L = 0, p = P.mhRet(Gm, 0, phi, 1); for (let r = 0.01; r <= Gm.mh.R + 1e-9; r += 0.01) { const q = P.mhRet(Gm, r, phi, 1); L += len(sub(q, p)); p = q; } return L; };
+  ok(near(arc(0), MHL.peelR, 0.08) && near(arc(Math.PI), MHL.peelR, 0.08), `section: peel border ${arc(0).toFixed(2)} / ${arc(Math.PI).toFixed(2)} mm along the retina on both sides`); });
+// the inverted flap: before inverting, the sheet hangs outward from the hole's edge; inverted (176°, trimmed to 0.6 mm), every point of the hole
+// seen on the fundus chart is under the sheet, and in the 9–3 section both halves reach past the centre, in front of the RPE
+def('M4', (P, ok) => { const lift = P.section({ st: mhst({ stain: 1, peel: 1, L: 0.6 }), plane: G.planes.meridian(9), win: { x: 0, y: 0, w: 1, h: 1 }, noTissue: true }).A;
+  ok(Math.abs(lift.sheetTipR[0]) > Math.abs(lift.mhR[0]) && lift.sheetTipR[1] < lift.mhR[1], 'lifted: the sheet goes outward and forward from the hole\'s edge');
+  const st = mhst({ stain: 1, peel: 1, L: 0.6, ang: 176 }), Gm = P.geom(st), n = 180, W = [];
+  for (let k = 0; k < n; k++) { const a = 2 * Math.PI * k / n, h = P.chart3(P.mhSheet(Gm, a, 0)), t = P.chart3(P.mhSheet(Gm, a, Gm.mh.sheet)); W.push([h, t]); }
+  let miss = 0, tot = 0; for (let x = -Gm.mh.d / 2; x <= Gm.mh.d / 2; x += 0.02) for (let y = -Gm.mh.d / 2; y <= Gm.mh.d / 2; y += 0.02) { if (Math.hypot(x, y) > Gm.mh.d / 2) continue; tot++;
+    if (!W.some(([h, t]) => { const e = sub(t, h), q = [x - h[0], y - h[1]], u = (q[0] * e[0] + q[1] * e[1]) / (e[0] ** 2 + e[1] ** 2); return u >= 0 && u <= 1 && Math.hypot(q[0] - u * e[0], q[1] - u * e[1]) < 0.02; })) miss++; }
+  ok(tot > 50 && miss === 0, `inverted: every point of the hole under the sheet (${tot - miss}/${tot})`);
+  const A = P.section({ st, plane: G.planes.meridian(9), win: { x: 0, y: 0, w: 1, h: 1 }, noTissue: true }).A;
+  ok(A.sheetTipR[0] < 0 && A.sheetTipL[0] > 0 && A.sheetTipR[1] < A.mh[1] && A.sheetL[1] < A.mh[1], 'section: both halves reach past the centre, in front of the RPE');
+  ok(Math.abs(A.sheetTipR[1] - A.mhR[1]) < 0.1 && Math.abs(A.sheetTipL[1] - A.mhL[1]) < 0.1, `section: the sheet lies over the hole, its end ${Math.abs(A.sheetTipR[1] - A.mhR[1]).toFixed(3)} mm from the height of the hole's edge (< 0.1)`); });
+// the right eye of the case (病例): infusion inferotemporal at 7:30; surgeon at 12, inverter on: 12 o'clock at the bottom, temporal (9) on the right
+def('M5', (P, ok) => { const T = P.troc(P.geom({ eye: 'OD', troc: true })), it = T.find(t => t.inf);
+  ok(it && it.h === MHL.infOD && P.anat(it.h, 'OD').en === 'inferotemporal', `OD infusion at ${it && it.h} = ${it && P.anat(it.h, 'OD').en} (病例: inferotemporal)`);
+  const A = P.wide({ st: { eye: 'OD' } }).A;
+  ok(A.clock12[1] > 10 && A.clock9[0] > 10 && P.anat(9, 'OD').en === 'temporal', 'OD wide view: 12 at the bottom, 9 (temporal) on the right'); });
+// the cavity reaches into the hole: after the fluid–air exchange the air fills the hole down to the RPE; a small PFCL bubble (supine) covers the
+// hole and the inverted sheet
+def('M6', (P, ok) => { const air = Object.assign(mhst({ stain: 1, peel: 1, L: 0.6, ang: 176 }), { gas: 1 }), Ga = P.geom(air), fa = P.makeCtx(Ga), r = Ga.mh.d / 4;
+  ok(inside(fa, 'gas', P.mhRet(Ga, r, 0, 0.3)) && inside(fa, 'gas', P.mhRet(Ga, 0, 0, 0.1)), 'air fills the hole down to its base');
+  const pf = Object.assign(mhst({ stain: 1, peel: 1, L: 0.6, ang: 176 }), { pfcl: 0.004 }), Gp = P.geom(pf), fp = P.makeCtx(Gp);
+  ok(inside(fp, 'pfcl', P.mhRet(Gp, 0, 0, 0.5)) && [0, 1.5, 3].every(a => inside(fp, 'pfcl', add(P.mhSheet(Gp, a, Gp.mh.sheet / 2), mul(unit(P.mhSheet(Gp, a, 0)), -0.01)))), 'PFCL bubble over the hole and the inverted sheet'); });
+
 // ---------------------------------------------------------------- run
 function runChecks(P, V, NARR, ids) { const res = []; for (const c of CHECKS) { if (ids && !ids.includes(c.id)) continue; const ok = (cond, msg) => res.push({ id: c.id, ok: !!cond, msg });
     try { c.fn(P, ok, V, NARR); } catch (e) { res.push({ id: c.id, ok: false, msg: 'threw ' + (e && e.message) }); } } return res; }
@@ -407,7 +466,7 @@ const MUT = [
   ['PFCL bead marked 1 h off in the wide view', ['D14'], { src: [['const c = proj(pos(b.h, b.s, 1)); A.bead = c;', 'const c = proj(pos(b.h + 1, b.s, 1)); A.bead = c;']] }],
   ['laser without the posterior arc', ['D12'], { src: [['for (let a = -90; a <= 90; a += 2) add_(', 'for (let a = -90; a <= -88; a += 2) add_(']] }],
   ['laser on detached retina', ['D12'], { src: [["laser: Object.assign({}, CASE, { rd: { amt: 0 }, troc: true, vit: { cut: 1, shave: 1 }, gas: 1, laser: 1 }),", "laser: Object.assign({}, CASE, { rd: { amt: 1 }, troc: true, vit: { cut: 1, shave: 1 }, gas: 1, laser: 1 }),"]] }],
-  ['gas surface tilted', ['E1'], { src: [['Math.max(cav(c), lev.gas + dot(c.p, g))', 'Math.max(cav(c), lev.gas + dot(c.p, g) + 0.2 * c.p[0])']] }],
+  ['gas surface tilted', ['E1'], { src: [[': lev.gas + dot(c.p, g)) : 1,', ': lev.gas + dot(c.p, g) + 0.2 * c.p[0]) : 1,']] }],
   ['gravity upward when sitting', ['E2'], { src: [["if (hd.pose === 'sit') return [Math.sin(t), -Math.cos(t), 0];", "if (hd.pose === 'sit') return [Math.sin(t), Math.cos(t), 0];"]] }],
   ['gas level from 80 % of the fraction', ['E3'], { src: [['gas: gf > 0 ? q(1 - gf) : 1e9', 'gas: gf > 0 ? q(1 - gf * 0.8) : 1e9']] }],
   ['tear 1 mm further back', ['E4'], { src: [['vbPost: 2.0,', 'vbPost: 3.0,']] }],
@@ -417,6 +476,16 @@ const MUT = [
   ['NaN in the chart', ['F1'], { src: [['r="${(Gm.dep.w * 1.3).toFixed(2)}"', 'r="${(Gm.dep.w * NaN).toFixed(2)}"']] }],
   ['wide view not registered', ['F2'], { views: [["  wide: { title:", "  wide_: { title:"]] }],
   ['narration says 略偏左', ['N1'], { narr: N => N.map(([id, t]) => [id, t.replace('略偏右', '略偏左')]) }],
+  ['macular hole 0.6 mm off the foveola', ['M1'], { src: [['const r = Math.hypot(c.fx, c.fy); if (r > MH.base) return -9;', 'const r = Math.hypot(c.fx - 0.6, c.fy); if (r > MH.base) return -9;']] }],
+  ['hole marker off the fovea', ['M1'], { src: [['A.mh = proj(mhRet(Gm, 0, 0, 0));', 'A.mh = proj(mhRet(Gm, 0.5, 0, 0));']] }],
+  ['small hole (300 µm)', ['M2'], { src: [['mhMin: 0.55, mhBase: 1.0,', 'mhMin: 0.3, mhBase: 1.0,']] }],
+  ['hole without the overhanging edge', ['M2'], { src: [['m.rh = t => lerp(m.base / 2, m.d / 2, ss(0, 0.55, t))', 'm.rh = t => lerp(m.d / 2, m.d / 2, ss(0, 0.55, t))']] }],
+  ['ILM never peeled off the retina', ['M3'], { src: [['m.on = r => r >= m.r0 && (r <= m.front + 1e-9 || r >= m.R);', 'm.on = r => r >= m.r0;']] }],
+  ['ILM peel 1.2 mm', ['M3'], { src: [['ilmPeel: 1.8, ilmStain: 3.0,', 'ilmPeel: 1.2, ilmStain: 3.0,']] }],
+  ['flap only turned to 120°', ['M4'], { src: [['m.a = (m.ang ?? N.ilmLift) * D2R;', 'm.a = Math.min(m.ang ?? N.ilmLift, 120) * D2R;']] }],
+  ['sheet left hanging at the peel border', ['M4'], { src: [['m.front = lerp(m.R, m.r0, clamp(m.peel, 0, 1));', 'm.front = m.R;']] }],
+  ['right-eye infusion inferonasal', ['M5'], { src: [["id: 'it', h: os ? 4.5 : 7.5, inf: true", "id: 'it', h: os ? 4.5 : 4.5, inf: true"]] }],
+  ['cavity stops at the hole (air cannot enter)', ['M6'], { src: [['c.T + c.ch + c.H + (mhIn(c) > 0 ? 0 : c.rt);', 'c.T + c.ch + c.H + c.rt;']] }],
 ];
 const apply = (src, subs, what) => { for (const [a, b] of subs || []) { const n = src.split(a).length - 1; if (n !== 1) throw new Error(`${what}: 「${a.slice(0, 60)}」 found ${n} times`); src = src.replace(a, b); } return src; };
 
