@@ -107,7 +107,7 @@ const SEGS = [
 { id: '5-2', ch: 5, title: 'PFO 與 Amvisc：壓住 flap', layout: 'dual',
   lines: ['翻好的 flap 很輕，換空氣時容易被吹走或翻回去：\n原始文章約 14% 的 flap 在氣液交換時移位（轉述）。',
           '這台用 PFO 和 Amvisc 幫忙：\nPFO 比水重，沉在後極，把 flap 壓平。',
-          '長庚的 SPOT 做法：在 PFO 底下、flap 上面打 0.05–0.1 mL 的 OVD，\nPFO 在液體狀態下完全吸掉，才做氣液交換。',
+          'SPOT 做法（Lai 等人）：在 PFO 底下、flap 上面打 0.05–0.1 mL 的 OVD，\nPFO 在液體狀態下完全吸掉，才做氣液交換。',
           '這台 Amvisc 打在哪、PFO 何時吸掉，依主刀；\n綜論說這些輔助材料的效用還沒完全確立。'],
   keys: [[0, '換空氣時 flap 移位：約 <b>14%</b>（轉述）。'],
          [1, '<b>PFO</b> 沉在後極壓住 flap。'],

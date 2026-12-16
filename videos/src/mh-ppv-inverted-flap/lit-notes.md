@@ -3,7 +3,7 @@
 - 查證日期：2026-12-16；工具：PubMed（摘要）與 PubMed Central（全文）。EyeWiki 被網站的防護頁擋下（403），沒有讀到內容。
 - 規則：只寫實際讀到的內容；數字照原文。「全文」＝讀了 PMC 全文；「摘要」＝只讀了 PubMed 摘要。「轉述」＝某篇文章引述別的研究，原始研究本身沒讀，引用前要再核對原文。「本筆記自己算」＝原文沒有這個數字，是用原文的數字算出來的。
 - 每條格式：內容｜PMID／DOI｜摘要或全文｜研究類型與樣本（第一作者 年份，國家）。同一篇第二次出現只寫 PMID 與摘要或全文。
-- 讀了全文的只有 4 篇：Silva 2021（PMC8360769，綜論，Michalewska 本人是共同作者）、Pradhan 2022（PMC9204259，綜論）、Lai 2020（PMC7085178，長庚的 sub-PFO OVD 技術）、Giannuzzi 2026（PMC13635042，染色劑綜論）。其餘都只讀摘要。
+- 讀了全文的只有 4 篇：Silva 2021（PMC8360769，綜論，Michalewska 本人是共同作者）、Pradhan 2022（PMC9204259，綜論）、Lai 2020（PMC7085178，sub-PFO OVD 技術）、Giannuzzi 2026（PMC13635042，染色劑綜論）。其餘都只讀摘要。
 - 病例（給對照用，不含識別資料）：OD；high myopia（> −6 D）；phakic；沒有 epiretinal proliferation；23G 三孔 PPV，infusion 在 inferotemporal；360° inverted ILM flap（染色劑寫「VIEW」，輔助 Amvisc 與 PFO）；fluid–air exchange；術中發現 9 點周邊小裂孔 → focal endolaser；room air tamponade；retrobulbar 麻醉。
 
 ---
@@ -19,7 +19,7 @@
 ### 技術
 - 摘要原文："instead of completely removing the ILM after trypan blue staining, a remnant attached to the margins of the macular hole was left in place. This ILM remnant was then inverted upside-down to cover the macular hole. Fluid-air exchange was then performed."｜PMID 20541263｜摘要
 - 原始技術的完整描述（轉述）："ILM peeling in a circular fashion for approximately 2 disc diameters around the hole, coverage of the hole with an inverted ILM flap, and air or sulfur hexafluoride (SF6) or perfluoropropane (C3F8) gas tamponade. Face-down positioning is recommended for 5 to 7 days after surgery."｜PMID 34408388／doi:10.2147/OPTH.S284614｜全文（轉述）｜敘述性回顧（Silva 2021，葡萄牙與波蘭）
-- 原始文章提到約 14% 的 flap 在氣液交換時移位："The original article reported by Michalewska et al. mentioned that approximately 14% of inverted ILM flaps were dislocated during FAE."｜PMID 32199465／doi:10.1186/s12886-020-01393-1｜全文（轉述）｜回溯病例系列 8 眼（Lai 2020，台灣長庚）
+- 原始文章提到約 14% 的 flap 在氣液交換時移位："The original article reported by Michalewska et al. mentioned that approximately 14% of inverted ILM flaps were dislocated during FAE."｜PMID 32199465／doi:10.1186/s12886-020-01393-1｜全文（轉述）｜回溯病例系列 8 眼（Lai 2020）
 
 ### 結果
 - 術前平均 VA 0.12 對 0.078；閉合 88% 對 98%；flat-open 19% 對 2%；12 個月 VA 0.17（0.1–0.6）對 0.28（0.02–0.8），P = 0.001；追蹤點為術後 1 週、1、3、6、12 個月｜PMID 20541263｜摘要
@@ -72,32 +72,32 @@
 
 ## 4. 360° 與 temporal inverted flap
 
-**結論**：Michalewska 2015 隨機分組 87 眼（Stage IV large idiopathic MH）：temporal flap 組只剝 fovea 顳側的 ILM、用顳側 flap 蓋洞，視力與 classic 360° flap 沒有差異；DONFL（剝 ILM 後 OCT 上視網膜內層出現的局部凹陷）在 temporal 組較少；**摘要沒有閉合率數字**。其他比較：hemi-temporal peel 93.3% 對 360° peel 92.5%（轉述）；temporal flap 對 conventional peel 的 RCT，閉合率相同、DONFL 總分沒有顯著差異但只限於顳側。長庚的研究：nasal 與 temporal 半圓形單層 flap 加 SPOT 全部閉合，temporal 組深的 inner retinal dimple 較多（35% 對 5%）。
+**結論**：Michalewska 2015 隨機分組 87 眼（Stage IV large idiopathic MH）：temporal flap 組只剝 fovea 顳側的 ILM、用顳側 flap 蓋洞，視力與 classic 360° flap 沒有差異；DONFL（剝 ILM 後 OCT 上視網膜內層出現的局部凹陷）在 temporal 組較少；**摘要沒有閉合率數字**。其他比較：hemi-temporal peel 93.3% 對 360° peel 92.5%（轉述）；temporal flap 對 conventional peel 的 RCT，閉合率相同、DONFL 總分沒有顯著差異但只限於顳側。Chou 2021：nasal 與 temporal 半圓形單層 flap 加 SPOT 全部閉合，temporal 組深的 inner retinal dimple 較多（35% 對 5%）。
 
 - temporal 與 classic inverted flap 隨機分組 87 眼：temporal 組 "peeling of the ILM was restricted to the temporal side of the fovea only--the macular hole was then covered with the temporal ILM flap"；兩組初始與最終 VA 沒有顯著差異；DONFL 在 temporal 組較少；結論 "as effective as the classic inverted ILM flap technique"｜PMID 25946691／doi:10.1097/IAE.0000000000000555｜摘要｜前瞻隨機比較 87 眼（Michalewska 2015，波蘭）
 - 轉述 temporal 技術：在顳側象限剝約 2 DD、剝到洞緣，再翻蓋到洞上；解剖與視力結果 "equally good"，DONFL 只限於顳側｜PMID 35813123｜全文（轉述）
 - 轉述：單層 temporal inverted flap 閉合 100%；一篇研究 temporal 比 classic 視力與閉合較好，但需要更多研究；"cover" 比 "insertion" 的視力與 photoreceptor 恢復較好｜PMID 34408388｜全文（轉述）
 - 轉述 Shiono：< 1000 µ 的 idiopathic MH，只剝洞顳側的 ILM（不做 flap）與 360° peel 首次閉合 93.3% 對 92.5%｜PMID 35813123｜全文（轉述）
 - temporal flap 對 conventional peel（MH > 250 μm）隨機分組：3 個月 DONFL 中位數 7.0 對 5.0（P = 0.145）；flap 組的 DONFL 凹陷只在 fovea 顳側；閉合率 P = 1、BCVA P = 0.450｜PMID 36109006／doi:10.1016/j.oret.2022.09.002｜摘要｜RCT 65 人（Ehrhardt 2023，法國）
-- FTMH < 600 μm，半圓形單層 flap 加 SPOT：nasal 19 眼、temporal 20 眼，6 個月全部閉合；U 型閉合 36 眼（92%）；flap 仍在 29 眼（74%），其中 86% 維持單層；深的 inner retinal dimple temporal 組 35%、nasal 組 5%（P = .04）｜PMID 32950511／doi:10.1016/j.ajo.2020.09.023｜摘要｜回溯 39 眼（Chou 2021，台灣長庚林口）
+- FTMH < 600 μm，半圓形單層 flap 加 SPOT：nasal 19 眼、temporal 20 眼，6 個月全部閉合；U 型閉合 36 眼（92%）；flap 仍在 29 眼（74%），其中 86% 維持單層；深的 inner retinal dimple temporal 組 35%、nasal 組 5%（P = .04）｜PMID 32950511／doi:10.1016/j.ajo.2020.09.023｜摘要｜回溯 39 眼（Chou 2021）
 
 ---
 
 ## 5. PFO 與 OVD 輔助固定 flap
 
-**結論**：PFO 和 OVD 都是為了防止 flap 在氣液交換時被吹走或翻回去（原始文章約 14% 的 flap 在 FAE 時移位，轉述）。Shin 2014 的 PFO 輔助單層 flap：superior flap 1 DD，其餘 ILM 剝掉，flap 翻上去後打 PFO 壓住再做 FAE，術後 1 天 face-down＋air 就足夠（原文沒有摘要，只有轉述）；同團隊 Pak 2017：PFO 輔助單層 flap 41 眼閉合 100%，peel 51 眼 88.2%，flap 組最常用 air。長庚的 SPOT（Lai 2020，全文）：在 PFO 底下剝 ILM、翻 flap，再把 0.05–0.1 mL Viscoat 打在 PFO 與網膜之間的 flap 上，**PFO 在液體狀態下完全吸掉之後才做 FAE**。綜論說這些輔助材料的效用 "not completely established"。Amvisc 是 sodium hyaluronate 類 OVD；沒有讀到直接說 Amvisc 是 cohesive 還是 dispersive 的原文。
+**結論**：PFO 和 OVD 都是為了防止 flap 在氣液交換時被吹走或翻回去（原始文章約 14% 的 flap 在 FAE 時移位，轉述）。Shin 2014 的 PFO 輔助單層 flap：superior flap 1 DD，其餘 ILM 剝掉，flap 翻上去後打 PFO 壓住再做 FAE，術後 1 天 face-down＋air 就足夠（原文沒有摘要，只有轉述）；同團隊 Pak 2017：PFO 輔助單層 flap 41 眼閉合 100%，peel 51 眼 88.2%，flap 組最常用 air。Lai 2020 的 SPOT（全文）：在 PFO 底下剝 ILM、翻 flap，再把 0.05–0.1 mL Viscoat 打在 PFO 與網膜之間的 flap 上，**PFO 在液體狀態下完全吸掉之後才做 FAE**。綜論說這些輔助材料的效用 "not completely established"。Amvisc 是 sodium hyaluronate 類 OVD；沒有讀到直接說 Amvisc 是 cohesive 還是 dispersive 的原文。
 
 ### PFO
 - Shin 技術（轉述）："They fashioned a superior ILM flap of one disc diameter, peeled the rest of the ILM around the MH, reflected the flap onto the MH, and injected perfluoro-n-octane (PFO) to keep the flap in place during fluid air exchange. With this technique, one day of post-operative face-down positioning and air tamponade were sufficient for hole closure"｜PMID 35813123｜全文（轉述）；原始文章 PMID 25154029／doi:10.1097/IAE.0000000000000339，PubMed 沒有摘要｜（Shin 2014，韓國）
 - idiopathic MH > 400 μm：PFO 輔助單層 flap 41 眼閉合 100%、peel 51 眼 88.2%（p = 0.032）；"SF6 and air was used most frequently in groups P and F, respectively"；flap 組視力在 3 個月內較好，6 個月沒差｜PMID 28715813／doi:10.1159/000477823｜摘要｜回溯 92 眼（Pak 2017，韓國）
 
-### SPOT（PFO 底下打 OVD）：長庚的做法
+### SPOT（PFO 底下打 OVD）：Lai 2020 的做法
 - 23G PPV（Constellation），retrobulbar 麻醉｜PMID 32199465｜全文
 - 步驟原文順序：core vitrectomy → triamcinolone 染色並用 diamond-dusted membrane scraper 去除黃斑前的 vitreous cortex → 約 0.1–0.2 ml PFO（Perfluoron）以單一泡打在視神經盤上方，轉動眼球讓泡移到蓋住 MH → ICG 1 mg/ml（5% glucose）染 ILM → 吸掉多餘 ICG、再加 PFO 蓋到稍超過 arcade → 灌注壓降到 10 mmHg → 在 PFO 底下環狀剝 ILM 約 4 DD，多層 ILM 翻蓋 MH（"No action of insertion"）→ 剩下的 ILM 剝到接近 arcade → 0.05–0.1 mL OVD（Viscoat）輕輕打在 flap 上方的 retina–PFO 介面 → 周邊 vitrectomy 後環周檢查周邊網膜，"laser photocoagulation was applied if retinal tears or lattice were present" → "The PFO was then completely removed in the fluid phase before fluid–air exchange (FAE)" → 最後換成 15% C3F8｜PMID 32199465｜全文
 - 術後："Patients were asked to remain face down for 1 day after surgery and avoid supine position afterward during the follow-up period until the gas was absorbed."｜PMID 32199465｜全文
 - 結果（MHRD 8 眼）：MH 全部閉合；網膜完全貼回 7 眼（87.5%）；logMAR 1.63 → 1.00（P = 0.016）；3 個有晶體眼都有白內障進展｜PMID 32199465｜全文
 - 作者對 OVD 的說明："OVD is highly viscous and has dispersive property, which may cause it to adhere strongly onto the retinal surface"；直接在液體中打 OVD 的問題："The OVD may disperse before coming into contact with the ILM or MH"｜PMID 32199465｜全文
-- 延伸系列：MHRD 20 眼（平均 AL 28.17 mm），首次全部閉合；2 眼（10%）再開但網膜仍貼；最終閉合與貼回都是 90%｜PMID 40205421／doi:10.1186/s12886-025-03969-1｜摘要｜回溯 20 眼（Chou 2025，台灣長庚林口）
+- 延伸系列：MHRD 20 眼（平均 AL 28.17 mm），首次全部閉合；2 眼（10%）再開但網膜仍貼；最終閉合與貼回都是 90%｜PMID 40205421／doi:10.1186/s12886-025-03969-1｜摘要｜回溯 20 眼（Chou 2025）
 
 ### 其他 OVD 做法
 - 轉述："Viscoat has been used as an adhesive and ballast to stabilize the ILM flap during fluid air exchange and to minimize the toxic effect of ICG to retinal pigment epithelium (RPE) in large MH in highly myopic eyes"；另有人用 autologous blood clot；Chen 的 large superior semicircular flap 在高度近視 MH 不需穩定材料也不需長時間 face-down｜PMID 35813123｜全文（轉述）
@@ -140,7 +140,7 @@
 
 ## 8. 術後臉朝下（face-down）
 
-**結論**：Cochrane 2023（8 個 RCT、709 眼）：建議 face-down ≥ 3 天對不建議 face-down，閉合 95 對 85／100 眼，RR 1.05（0.99–1.12），證據確定性 low；≥ 400 µm 94 對 84／100，RR 1.08（0.93–1.26）；< 400 µm 100 對 96／100，RR 1.03（0.97–1.11）。試驗用的天數是 3、5、10 天；神經壓迫 3/1000。三篇較早的統合分析在 > 400 µm 子群顯示 face-down 較好（Ye 2019 OR 2.95；Xia 2019 OR 4.361；Hu 2016 不 face-down 的 OR 0.23），< 400 µm 都沒有差別。這些都不是專門研究 inverted flap 或高度近視。inverted flap 的研究頭位差很多：原始技術轉述 5–7 天；Shin 與長庚 SPOT 1 天；Seyyar 2025 用 OVD 後不要求頭位。
+**結論**：Cochrane 2023（8 個 RCT、709 眼）：建議 face-down ≥ 3 天對不建議 face-down，閉合 95 對 85／100 眼，RR 1.05（0.99–1.12），證據確定性 low；≥ 400 µm 94 對 84／100，RR 1.08（0.93–1.26）；< 400 µm 100 對 96／100，RR 1.03（0.97–1.11）。試驗用的天數是 3、5、10 天；神經壓迫 3/1000。三篇較早的統合分析在 > 400 µm 子群顯示 face-down 較好（Ye 2019 OR 2.95；Xia 2019 OR 4.361；Hu 2016 不 face-down 的 OR 0.23），< 400 µm 都沒有差別。這些都不是專門研究 inverted flap 或高度近視。inverted flap 的研究頭位差很多：原始技術轉述 5–7 天；Shin 與 Lai 2020 的 SPOT 1 天；Seyyar 2025 用 OVD 後不要求頭位。
 
 - Cochrane：8 RCT、709 眼；兩個試驗 3 天、兩個 5 天、三個 10 天；整體 95 對 85／100 眼，RR 1.05（0.99–1.12），I² = 44%；≥ 400 μm（327 眼）94 對 84，RR 1.08（0.93–1.26）；< 400 μm（129 眼）100 對 96，RR 1.03（0.97–1.11）；神經壓迫 "3 per 1000"；5 天 face-down 的易行分數中位數 6 對 9（P = 0.01）；疼痛 6.52 對 2.53｜PMID 37987517／doi:10.1002/14651858.CD008228.pub3｜摘要｜系統性回顧（Cundy 2023，Cochrane）
 - ≤ 400 μm（平均約 300 μm）、17% C2F6、沒有剝 ILM：只避免仰躺 32/34（91.4%）對嚴格 face-down（每天 22/24 小時，10 天）32/35（94.1%）｜PMID 21035869／doi:10.1016/j.ophtha.2010.04.040｜摘要｜多中心 RCT 69 人（Tadayoni 2011，法國）
