@@ -1,0 +1,25 @@
+// 跟刀清單: the operation record's order (spec.md 病例情境), 8 items = the 8 cells of steps.js. What the record does not say (gas or air, position,
+// where the needles go in, end point, removal order, days of positioning) is marked 依主刀 or carries the paper it comes from.
+PRINT.sheet({
+  type: 'checklist', title: '跟刀清單', sub: '跟刀前看一次；號碼＝手術步驟圖的號碼', split: 4,
+  sources: ['Chen 2025', 'Sanders 2021', 'Jang 2009', 'Kanclerz 2018', 'Wu 2023', 'Houston 2012', 'Hart 2002'],
+  ledger: { '3.5': 'Chen 2025' },
+  items: [
+    { sec: '術前', act: '核對 <b>OS</b>、<b>有晶體</b>、有 ERM；先問主刀 <b>gas 還是 air</b>。備：張眼器、圓規、<b>30G 針 ×2</b>、過濾空氣針筒、接液容器、棉棒',
+      note: '紀錄標題寫 gas、步驟寫 air。主刀專用器械：和刀房確認' },
+    { act: '<b>Topical</b> → povidone-iodine 消毒、鋪單 → 擺姿勢：<b>低處出液、高處進氣</b>',
+      note: '坐著，低處＝6 點（Chen 2025）；這台的姿勢依主刀' },
+    { sec: '放兩支針', act: '圓規量角膜緣後 <b>3.5 mm</b>（依主刀），從 <b>pars plana</b> 進',
+      note: '太前面碰水晶體，太後面碰視網膜' },
+    { act: '<b>出液針</b>：放低處，不朝水晶體，針尖留在低處',
+      note: '先放哪一支，依主刀' },
+    { act: '<b>進氣針</b>：放高處；<b>看到針尖在玻璃體腔</b>，才打氣',
+      note: '沒看到就打，氣體可能跑進 suprachoroidal space（Jang 2009）' },
+    { sec: '換氣', act: '<b>慢慢推氣</b>，液體從低處流出；全程<b>手指摸眼球</b>',
+      note: '推太快眼壓高，流太快眼球軟。助手扶針、接液體（Sanders 2021）' },
+    { act: '<b>出液針冒空氣＝換完</b> → 拔針 → <b>棉棒壓針道</b> → 查眼壓、視力至少手動',
+      note: '拔針的順序依主刀' },
+    { sec: '收尾與術後', act: 'Cravit、Atropine 1%、Tobradex、2×2 紗布 → <b>臉朝下</b>（依主刀），避免仰躺',
+      note: '文獻趴 3–5 天到 2 週（Chen 2025；Wu 2023）。氣體吸收前不搭飛機、不用笑氣；痛、紅、視力變差就回診' },
+  ],
+});
