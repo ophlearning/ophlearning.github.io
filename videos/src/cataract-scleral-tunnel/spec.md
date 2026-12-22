@@ -5,6 +5,7 @@
 ## 病例情境（站長 2026-11-26 確認）
 - 站長確認的摘要（Claude 依 OP note 整理；「結膜切開」與「術者坐約 1–2 點」是 Claude 推的，OP note 沒寫，站長回答「對」）：
   「OS，術者坐 upper-temporal（約 1–2 點）：peribulbar → 15° 刀做 side port → 結膜切開 → 2.65 mm keratome 做 scleral tunnel 主切口 → DuoVisc → 撕囊鉗 CCC → hydrodissection → divide and conquer（Signature）→ I/A＋polish → ZMB00 +6.5 D in the bag → 10-0 nylon 縫主切口 → 前房 cefuroxime。」
+  - 註（2026-12-22）：Signature 應是 WHITESTAR SIGNATURE，和白內障系列用的 Veritas 都是 Johnson & Johnson 的機器（J&J 產品頁、FDA GUDID）。
 - 手術時間：2026-11-26，站長 12:05 左右說「2 小時後開始開刀，先給我三張紙」。所以先做三張列印單，術前速讀包與影片之後再做。
 - OP note 的其他內容（照錄，去識別）：LenSx 沒用；iris retractor、ICG、CTR 都沒用；撕囊鉗做 CCC、前囊用鉗子取出；hydrodissection 用 irrigation cannula；前房注射 cefuroxime 1%；Tobradex 藥膏、紗布、眼罩。
 - **隱私**：網站 repo 是公開的。影片、網站、這份規格書都不寫病人資料、院內人員姓名、主治代號與醫院名稱。

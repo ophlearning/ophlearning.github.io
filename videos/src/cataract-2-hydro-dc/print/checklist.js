@@ -3,7 +3,7 @@
 // chapter 6 (surge). Wound burn sits with sculpting (3: flow before pedal 3), capsular block with hydrodissection (2), zonule weakness with
 // the second division (6). Numbers = the step numbers of steps.js.
 PRINT.sheet({
-  type: 'checklist', title: '跟刀清單', sub: '跟刀前看一次；號碼＝手術步驟圖的號碼',
+  type: 'checklist', title: '跟刀清單', sub: '跟刀前看一次；號碼＝手術步驟圖的號碼；刀房清單查不到 chopper，先問主刀',
   sources: ['Taş 2017', 'Blumenthal 2020', 'Miyake 1998', 'Ernest 2001', 'Gimbel 1991', 'Fairaq 2025', 'Scarfone 2026', 'Soule 2026'],
   ledger: { '1': '結構', '3': '結構', '90': '結構', '12': '結構', '6': '結構' },
   items: [

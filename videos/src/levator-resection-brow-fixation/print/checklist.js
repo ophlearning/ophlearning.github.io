@@ -12,7 +12,7 @@ PRINT.sheet({
       note: '坐著畫，把重力對眼皮的影響算進去（Lam 2003）' },
     { sec: '術中　Levator resection', act: '切除<b>皮膚＋皮下＋orbicularis</b> → 開眶隔 → <b>preaponeurotic fat</b> 往上撥，下面是 <b>aponeurosis</b>',
       note: '外側鼓起先想 lacrimal gland（prolapse 10–60%），別當脂肪切掉（Eshraghi 2024）' },
-    { act: 'Levator 從瞼板分開、往上分離 → <b>Putterman clamp</b> 夾住 → 切除多的那段（量依院內常規）' },
+    { act: 'Levator 從瞼板分開、往上分離 → <b>Putterman clamp</b>（刀房清單登記為「眼瞼夾子」，單獨一盤，要另外拿）夾住 → 切除多的那段（量依院內常規）' },
     { act: '斷端 <b>4-0 vicryl ×3</b> 固定瞼板 → 請病人<b class="nw">睜眼</b>：看<b>高度</b>與 <b>contour</b>',
       note: '術後高度和術中高度相關 r = 0.55；嚴重 ptosis 術後會再掉一點（Takagi 2022）' },
     { sec: '收尾（OS）', act: '睜眼再看 OS 的<b>高度</b>、<b>contour</b>；有沒有<b>結膜脫出</b> → 發生時才處理：縫回穹窿或切除（依院內常規）',

@@ -29,6 +29,7 @@
   3. 切除皮膚、皮下和 orbicularis。
   4. 打開眶隔，露出 aponeurosis。
   5. Levator disinsert、分離後，用 Putterman clamp 夾住，切除多餘的 levator。
+     - 註（2026-12-22）：用 Putterman clamp 做 levator resection 的出處是文獻 20（Yang 2016）。刀房清單沒有寫 Putterman，只有「眼瞼夾子」（單獨一盤）；是不是同一支待刀後確認，之後要畫外形時依清單照片。
   6. Levator 固定到瞼板：4-0 vicryl ×3；再固定到 orbicularis：6-0 Prolene ×4（推測是做雙眼皮線，待確認）。
   7. Internal brow fixation：往上剝到眉下，把眉下組織固定到骨膜上，4-0 vicryl ×1；另一份範本在這一步之後確認 MRD 2.5 mm。
   8. 縫皮：7-0 ethilone；GM oint。
@@ -38,7 +39,7 @@
 > **2026-11-06 站長決定：不等 OP note，依專業判斷先做影片。** 影片已依上面的院內範本（旁白一律說「依院內常規」）與文獻做好；範本的解讀與示意的地方列在 `overview-notes.md`。下列各項在刀後仍要和實際 OP note 對照，不同處改 `anim/params.js`（數值）與 `anim/segments.js`（旁白），再跑 `check-all.js`、重新出片。
 
 - [ ] 切口三點高度、切除的皮膚寬度。
-- [ ] Levator 切除量怎麼決定（術前算好，還是術中請病人睜眼調整）、clamp 夾的位置、實際切除幾 mm。
+- [ ] Levator 切除量怎麼決定（術前算好，還是術中請病人睜眼調整）、clamp 夾的位置、實際切除幾 mm、實際拿的是不是清單上的「眼瞼夾子」。
 - [ ] 3 針固定點在瞼板上的高度與內外位置；打結後怎麼檢查 contour；目標 MRD1。
 - [ ] 固定到 orbicularis 的 4 針是不是在做雙眼皮線。
 - [ ] Brow fixation 的剝離平面、骨膜固定點（眶上緣上方多高、哪一段），以及怎麼避開 supraorbital notch。
@@ -91,6 +92,7 @@
 17. Menderes A, Çağlı HB. Change in Brow Position After Upper Blepharoplasty With or Without Internal Browpexy. Ann Plast Surg 2024;93(4):420-424. doi:10.1097/SAP.0000000000004068 — 只做 blepharoplasty 瞳孔中線眉高 −6.13%，加 internal browpexy +2.99%。
 18. Manta AI, Demer JL, Goldberg RA. Magnetic Resonance Imaging Demonstrates Differences in Brow and Upper Eyelid Fat and Muscle Layers Between East Asians and Caucasians. Ophthalmic Plast Reconstr Surg 2025;41(5):535-538. doi:10.1097/IOP.0000000000002904 — 模型的 ROOF 數值與亞洲人差異的出處。
 19. Pruksapong C, et al. The anatomical variations of the emergence routes of supraorbital nerve: A cadaveric study and systematic review. Asian J Surg 2022;45(1):220-225. doi:10.1016/j.asjsur.2021.04.048 — supraorbital notch／foramen 距中線，東亞人較短。
+20. Yang JW. Management of Senile Ptosis with Levator Muscle Resection Using the Putterman Clamp. Plast Reconstr Surg Glob Open 2016;4(6):e726. doi:10.1097/GOX.0000000000000720 — 3 例 senile ptosis：用 Putterman clamp 夾住多的 levator aponeurosis 再切除；夾的時候避開上方外側（lacrimal gland），中央留 1 mm aponeurosis 方便調高度（2026-12-22 補，讀過全文）。
 
 （卷期年份以 PubMed 為準；寫進網站 `refs` 前再核對一次。）
 

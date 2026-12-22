@@ -19,6 +19,8 @@
 - 影片用到的病程只有：neurotrophic＋HSV 的角膜 → 兩次 DALK 失敗（rejection、melting、DM rolling）→ AMG 補不住 → descemetocele；周邊有 NV；有晶體眼；眼壓很低。
 - **隱私**：網站 repo 是公開的。影片、網站、這份規格書都不寫病人姓名、病歷號、生日、年齡、性別、院內人員、主治代號與醫院名稱，也不寫病程日期、檢查數值與其他病史。
 - **院內的 PK 手術紀錄範本**（站長 2026-11-23 提供，不含病人資料；影片與列印單的步驟照它，標「院內常規」，大小欄位留白＝依主刀）：GA；Barraquer lid speculum（solid blades）；供體以 Barron vacuum punch 垂直切、內皮面朝上、內皮塗 Healon；受體以 Barron radial vacuum trephine 垂直切、取下 button；分開周邊 PAS、Healon 形成前房；不做 iridoplasty、不做白內障；16 針 10-0 nylon interrupted；TSCL、Maxitrol ointment、壓迫包紮＋金屬眼罩。範本的 OPERATIVE FINDINGS（clear、phakic、IOP high）是範本預設，不是本例。
+  - 註（2026-12-22）：Barron vacuum punch 與 Barron radial vacuum trephine 是單次使用的無菌包裝（Corza Medical 產品頁），刀房的重複消毒器械清單不列，PK 盤裡沒有。
+  - 註（2026-12-22）：Barraquer 開瞼器有實心葉片款（Surtex 產品頁）。刀房清單沒有任何開瞼器用人名登記，PK 盤本身也沒有開瞼器；有照片的實心葉片款都是直桿加螺絲的機構。實際拿哪一支待刀後確認；之後要畫時，支架不畫。
 - 站長沒有指定、病歷也沒寫的：受體與供體 trephine 大小、縫法（interrupted／running）、針數、有沒有合併 AMG／tarsorrhaphy／縮瞳、麻醉方式。畫面標「示意」，旁白說「依主刀決定」，標「待刀後補」。
 
 ## 時程
