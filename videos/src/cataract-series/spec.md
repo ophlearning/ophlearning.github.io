@@ -56,6 +56,7 @@
 ### 腳踏與流體面板（②–④）
 - 腳踏 0–3 段、vacuum、aspiration、phaco power、IOP（或瓶高），和錄影同步顯示。
 - 機器：J&J Veritas Vision System（站長 2026-11-09 確認）。院內預設參數待站長提供設定畫面；沒有的話用廠商手冊、FDA 文件或文獻的範圍，畫面標「示意，依院內機器設定」。
+- Chopper：院內主要用 horizontal chopper，平頭和圓頭都有（站長 2026-12-22）；拿哪一支依主刀。
 - ① 不需要這個面板（切口與 CCC 不踩 phaco），所以不擋 ① 開工。
 
 ## 錄影清單（2026-11-09 站長給 Google Drive 資料夾；Claude 用低解析度縮圖看過）

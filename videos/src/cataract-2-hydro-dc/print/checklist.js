@@ -3,7 +3,7 @@
 // chapter 6 (surge). Wound burn sits with sculpting (3: flow before pedal 3), capsular block with hydrodissection (2), zonule weakness with
 // the second division (6). Numbers = the step numbers of steps.js.
 PRINT.sheet({
-  type: 'checklist', title: '跟刀清單', sub: '跟刀前看一次；號碼＝手術步驟圖的號碼；刀房清單查不到 chopper，先問主刀',
+  type: 'checklist', title: '跟刀清單', sub: '跟刀前看一次；號碼＝手術步驟圖的號碼；chopper 有平頭、圓頭，先問主刀',
   sources: ['Taş 2017', 'Blumenthal 2020', 'Miyake 1998', 'Ernest 2001', 'Gimbel 1991', 'Fairaq 2025', 'Scarfone 2026', 'Soule 2026'],
   ledger: { '1': '結構', '3': '結構', '90': '結構', '12': '結構', '6': '結構' },
   items: [
@@ -15,7 +15,7 @@ PRINT.sheet({
       note: '切口附近角膜變白（wound burn）→ 立刻放開 3 段；沒有水流時熱帶不走（Ernest 2001）' },
     { act: '寬約 <b>sleeve 寬</b>、深到只剩<b>薄的後板</b>：<b>槽底 red reflex 變亮</b>（寬、深、亮度為示意）',
       note: '槽底突然很亮、很清楚＝可能刻穿後板 → 不再往下刻（動畫示意）' },
-    { sec: '分核', act: '<b>Phaco</b> 與 <b>chopper</b>（經側切口）放到<b>槽底</b>、各貼一側槽壁，<b>往相反方向推開</b>',
+    { sec: '分核', act: '<b>Phaco</b> 與 <b>horizontal chopper</b>（經側切口）放到<b>槽底</b>、各貼一側槽壁，<b>往相反方向推開</b>',
       note: '裂縫先貫穿後板、再裂到周邊才算分開（Gimbel 1991）；沒貫穿不硬推，再刻深（示意）' },
     { act: '核<b>轉 90°</b>，第二道槽又在 <b>12→6 點</b>；<b>再刻、再分</b> → 四塊',
       note: 'Zonule 弱：囊袋不穩，轉核、分核都較難 → 動作輕、慢（Fairaq 2025）' },
