@@ -44,58 +44,58 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1440px;margin:0 auto;padding-inline:20px;padding-block:14px 40px;display:flex;flex-direction:column;gap:14px}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:16px;padding-block:16px 32px;display:flex;flex-direction:column;gap:16px}
 
 /* header */
-.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;min-width:0}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap;min-width:0}
 .brand h1{margin:0;font-family:var(--f-title);font-weight:600;font-size:28px;letter-spacing:.04em;line-height:1.1}
-.brand .sub{font-family:var(--f-display);font-style:italic;color:var(--muted);font-size:15px}
-.brand .editor{font-size:13.5px;color:var(--ink-2);letter-spacing:.03em;padding-left:14px;border-left:1px solid var(--line-2);white-space:nowrap}
-.brand .editor .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.brand .sub{font-family:var(--f-display);font-style:italic;color:var(--muted);font-size:14px}
+.brand .editor{font-size:14px;color:var(--ink-2);letter-spacing:.03em;padding-left:16px;border-left:1px solid var(--line-2);white-space:nowrap}
+.brand .editor .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:8px}
 .top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
-.seg button{border:0;background:transparent;padding:5px 14px;border-radius:999px;cursor:pointer;color:var(--ink-2);font-size:14px;white-space:nowrap}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:4px 12px;border-radius:999px;cursor:pointer;color:var(--ink-2);font-size:14px;white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.btn{border:1px solid var(--line-2);background:var(--surface);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn{border:1px solid var(--line-2);background:var(--surface);padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--ink-2);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .btn:hover{border-color:var(--accent);color:var(--ink)}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn .ct{font-family:var(--f-mono);font-size:12px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 7px}
+.btn .ct{font-family:var(--f-mono);font-size:12px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 8px}
 
 /* view tabs */
 .tabs{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-end}
-.tab{border:0;background:transparent;padding:8px 14px 9px;cursor:pointer;color:var(--muted);font-size:15px;border-bottom:2px solid transparent;display:flex;align-items:baseline;gap:8px}
-.tab .en{font-family:var(--f-display);font-style:italic;font-size:13px;opacity:.85}
+.tab{border:0;background:transparent;padding:8px 16px 8px;cursor:pointer;color:var(--muted);font-size:14px;border-bottom:2px solid transparent;display:flex;align-items:baseline;gap:8px}
+.tab .en{font-family:var(--f-display);font-style:italic;font-size:14px;opacity:.85}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:500}
 .tabs-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 
 /* work area */
 .work{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
 .stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-width:0}
-.stage-bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
+.stage-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
 .stage-bar .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tog{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);cursor:pointer;border:1px solid var(--line-2);border-radius:999px;padding:4px 11px;background:var(--surface);user-select:none}
+.tog{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);cursor:pointer;border:1px solid var(--line-2);border-radius:999px;padding:8px 12px;background:var(--surface);user-select:none}
 .tog input{accent-color:var(--accent);margin:0}
-.hint{font-size:13px;color:var(--muted)}
+.hint{font-size:14px;color:var(--muted)}
 .fig{background:var(--fig-bg);position:relative;overflow-x:auto}
 .fig svg{display:block;width:100%;height:auto;min-width:560px;max-height:calc(100vh - 150px)}
-.cap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-.cap .ori{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.02em}
+.cap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding:8px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.cap .ori{font-family:var(--f-mono);font-size:12px;letter-spacing:.02em}
 .selbar{display:none}
-@media (max-width:1080px){.selbar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-top:1px solid var(--line);background:var(--accent-soft);font-size:14px}}
-.extra{padding:12px 14px;border-top:1px solid var(--line)}
+@media (max-width:1080px){.selbar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;border-top:1px solid var(--line);background:var(--accent-soft);font-size:14px}}
+.extra{padding:12px 16px;border-top:1px solid var(--line)}
 .extra:empty{display:none}
-.index{padding:10px 14px 14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px}
-.index .lbl{width:100%;font-size:11.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
-.chip{border:1px solid var(--line-2);background:var(--surface-2);border-radius:6px;padding:3px 9px;font-size:12.5px;cursor:pointer;color:var(--ink-2);line-height:1.4}
+.index{padding:12px 16px 16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+.index .lbl{width:100%;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.chip{border:1px solid var(--line-2);background:var(--surface-2);border-radius:6px;padding:4px 8px;font-size:14px;cursor:pointer;color:var(--ink-2);line-height:1.4}
 .chip:hover{border-color:var(--accent);color:var(--ink)}
 .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
-.chip i{font-family:var(--f-display);font-size:12.5px}
+.chip i{font-family:var(--f-display);font-size:14px}
 
 /* figure */
 .fig text{font-family:var(--f-display);fill:var(--ink)}
@@ -149,76 +149,76 @@ a{color:var(--accent)}
 
 /* side panel */
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px);overflow:auto;min-width:0}
-.card{padding:18px 20px 22px;display:flex;flex-direction:column;gap:14px}
-.eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.card h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:27px;line-height:1.15;text-wrap:balance}
-.card .zh{margin:-8px 0 0;font-size:17px;font-weight:500;color:var(--ink-2)}
-.card .def{margin:0;font-size:15px;color:var(--ink)}
-.sec h3{margin:0 0 6px;font-size:12px;letter-spacing:.1em;color:var(--accent);font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.card{padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.15;text-wrap:balance}
+.card .zh{margin:-8px 0 0;font-size:20px;font-weight:500;color:var(--ink-2)}
+.card .def{margin:0;font-size:16px;color:var(--ink)}
+.sec h3{margin:0 0 8px;font-size:12px;letter-spacing:.1em;color:var(--accent);font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .sec h3::after{content:"";flex:1;height:1px;background:var(--line)}
-.sec ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
-.sec li{font-size:14.2px;line-height:1.55}
+.sec ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:8px}
+.sec li{font-size:14px;line-height:1.55}
 .sec li::marker{color:var(--line-2)}
-.sec .src{font-size:12.5px;color:var(--muted)}
-sup.s{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);margin-left:2px}
-.verdict{border-radius:8px;padding:10px 12px;font-size:14px;background:var(--ok-soft)}
+.sec .src{font-size:12px;color:var(--muted)}
+sup.s{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-left:4px}
+.verdict{border-radius:8px;padding:12px 12px;font-size:14px;background:var(--ok-soft)}
 .verdict b{font-family:var(--f-mono);font-weight:500}
 
 /* quiz */
-.qz{padding:18px 20px 22px;display:flex;flex-direction:column;gap:14px}
+.qz{padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px}
 .qz h2{margin:0;font-size:20px}
 .qz .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.qz .lbl{font-size:12.5px;color:var(--muted);width:100%}
-.prog{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.qz .lbl{font-size:12px;color:var(--muted);width:100%}
+.prog{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent)}
-.prompt{border:1px solid var(--line-2);border-radius:var(--r);padding:14px 16px;background:var(--surface-2)}
+.prompt{border:1px solid var(--line-2);border-radius:var(--r);padding:16px 16px;background:var(--surface-2)}
 .prompt .k{font-size:12px;color:var(--muted);letter-spacing:.06em}
-.prompt .q{font-size:18px;font-weight:500;margin-top:4px}
-.fb{border-radius:8px;padding:10px 12px;font-size:14px}
+.prompt .q{font-size:20px;font-weight:500;margin-top:4px}
+.fb{border-radius:8px;padding:12px 12px;font-size:14px}
 .fb.ok{background:var(--ok-soft)}
 .fb.bad{background:var(--bad-soft)}
 .fb b{font-weight:600}
-.score{font-family:var(--f-display);font-size:44px;line-height:1;font-weight:600}
-.wl{display:flex;flex-direction:column;gap:6px}
-.wl button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:14px}
+.score{font-family:var(--f-display);font-size:40px;line-height:1;font-weight:600}
+.wl{display:flex;flex-direction:column;gap:8px}
+.wl button{display:flex;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:14px}
 .wl button span:last-child{font-family:var(--f-mono);font-size:12px;color:var(--bad)}
 .opts{display:flex;flex-direction:column;gap:8px}
-.opt{text-align:left;border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:14.5px}
+.opt{text-align:left;border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:12px 16px;cursor:pointer;font-size:14px}
 .opt:hover{border-color:var(--accent)}
 .opt i{font-family:var(--f-display);color:var(--muted)}
 .opt.ok{border-color:var(--ok);background:var(--ok-soft)}
 .opt.bad{border-color:var(--bad);background:var(--bad-soft)}
 
 /* sheets */
-.sheet{position:fixed;inset:0;z-index:20;background:rgba(18,14,30,.42);display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 24px) 16px 24px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(18,14,30,.42);display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top,0) + 24px) 16px 24px}
 .sheet .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;width:min(560px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;overflow:hidden}
-.sheet .hd{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.sheet .hd h2{margin:0;font-size:19px}
-.sheet .bd{overflow:auto;padding:4px 18px 18px}
+.sheet .hd{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:16px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sheet .hd h2{margin:0;font-size:20px}
+.sheet .bd{overflow:auto;padding:4px 16px 16px}
 
 /* extras */
 .xh{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.xrow{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start}
+.xrow{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start}
 .sl{display:flex;flex-direction:column;gap:4px;min-width:min(240px,100%)}
-.sl label{font-size:13px;color:var(--ink-2);display:flex;justify-content:space-between;gap:10px}
+.sl label{font-size:14px;color:var(--ink-2);display:flex;justify-content:space-between;gap:12px}
 .sl label b{font-family:var(--f-mono);font-weight:500;color:var(--ink)}
 input[type=range]{width:min(280px,100%);accent-color:var(--accent);margin:0}
 .rstat{margin:0;font-size:14px;color:var(--ink);min-height:1.5em}
 .rbox{width:100%}
 .rbox svg{display:block;width:100%;max-width:640px;height:auto}
-.formula{font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;gap:3px}
-.formula code{font-family:var(--f-mono);font-size:12.5px;color:var(--ink)}
-.foot{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;max-width:110ch}
+.formula{font-size:14px;color:var(--ink-2);display:flex;flex-direction:column;gap:4px}
+.formula code{font-family:var(--f-mono);font-size:14px;color:var(--ink)}
+.foot{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px;max-width:110ch}
 .foot b{color:var(--ink-2);font-weight:500}
 .foot a{color:var(--ink-2)}
 
 @media (max-width: 1080px){ .work{grid-template-columns:minmax(0,1fr)} .panel{position:static;max-height:none} .fig svg{max-height:none} }
 @media (max-width: 560px){
   .wrap{padding-inline:16px}
-  .brand h1{font-size:23px}
+  .brand h1{font-size:24px}
   .brand .editor{padding-left:0;border-left:0;width:100%}
-  .tab{padding:7px 10px 8px;font-size:14px}
+  .tab{padding:8px;font-size:14px}
   .tab .en{display:none}
   .fig svg{min-width:0}
   .lab text{font-size:22px;stroke-width:4.5px}
@@ -229,7 +229,7 @@ input[type=range]{width:min(280px,100%);accent-color:var(--accent);margin:0}
   .pc-deg{font-size:18px}
   .pc-t1,.pc-t2{font-size:21px}
   .pc-cap{font-size:18px}
-  .seg button{padding:5px 10px}
+  .seg button{padding:4px 8px}
 }
 </style>
 </head>
@@ -715,7 +715,7 @@ function rxExtra() {
     <div class="xh" style="margin-top:12px">Prentice：從哪裡看出去</div>
     <div class="xrow"><div class="sl"><label>眼別</label><div class="seg" role="group" aria-label="眼別">${[['R', 'OD'], ['L', 'OS']].map(([k, t]) => `<button type="button" data-xeye="${k}" aria-pressed="${st.xEye === k}">${t}</button>`).join('')}</div></div>
     ${slider('x-H', '水平：nasal（＋）／temporal（−）', -6, 6, 0.5, st.xH, v => `${(+v).toFixed(1)} mm`)}${slider('x-Vy', '垂直：上（＋）／下（−）', -6, 6, 0.5, st.xV, v => `${(+v).toFixed(1)} mm`)}</div>
-    <div id="xres" style="margin-top:10px">${rxResultHTML()}</div>`;
+    <div id="xres" style="margin-top:12px">${rxResultHTML()}</div>`;
 }
 const RX_PRE = {
   bo15: { zh: '+2.00 −1.00 × 180', p: { xS: 2, xC: -1, xAx: 180 } }, obl: { zh: '−4.00 −4.00 × 135', p: { xS: -4, xC: -4, xAx: 135 } },
@@ -849,7 +849,7 @@ function renderExtra() {
   h += slider('s-A', '使用的調節 A', 0, 10, 0.25, st.A, v => `${(+v).toFixed(2)} D`);
   if (st.obj === 'near') h += slider('s-d', '物體距離', 10, 200, 5, st.dcm, v => `${v} cm`);
   h += `</div><p class="rstat" id="rstat" style="margin-top:12px">${statusText(params())}</p><div class="rbox" id="rbox">${rulerSVG(params())}</div>
-    <div class="formula" style="margin-top:8px"><div class="xh" style="margin:6px 0 2px">公式</div><span><code>聚散度（D）＝ 1 ／ 距離（m）</code></span><span><code>矯正鏡片 ＝ R</code>；近視：<code>R ＝ −1 ／ 遠點距離（m）</code></span><span><code>近點距離 ＝ 1 ／（調節幅度 − R）</code></span><span>本頁鏡片當作貼在角膜上（不算 vertex distance，分頁三再談）</span></div>`;
+    <div class="formula" style="margin-top:8px"><div class="xh" style="margin:8px 0 4px">公式</div><span><code>聚散度（D）＝ 1 ／ 距離（m）</code></span><span><code>矯正鏡片 ＝ R</code>；近視：<code>R ＝ −1 ／ 遠點距離（m）</code></span><span><code>近點距離 ＝ 1 ／（調節幅度 − R）</code></span><span>本頁鏡片當作貼在角膜上（不算 vertex distance，分頁三再談）</span></div>`;
   $('#extra').innerHTML = h;
 }
 function renderIndex() {
@@ -947,11 +947,11 @@ function quizHTML() {
       <div class="row"><span class="lbl">題型</span><div class="seg">${QTV[st.view].map(([k, t]) => opt('type', k, t)).join('')}${opt('type', 'mix', '混合')}</div></div>
       <div class="row"><span class="lbl">題數</span><div class="seg">${opt('total', 10, '10')}${opt('total', 20, '20')}${opt('total', 30, '30')}</div></div>
       <div class="row"><button type="button" class="btn primary" id="q-start">開始</button></div>
-      <p style="margin:0;font-size:13px;color:var(--muted)">${rxv ? '四種題型：正負柱鏡互換、算 spherical equivalent、vertex distance 換算（取到 0.25）、用 Prentice’s rule 算稜鏡量與底的方向。' : ret ? '三種題型：看反光動向選下一步；給中和用的鏡片與工作距離算淨處方；自己用試鏡片把病人兩條子午線都中和（誤差 ±0.25 D 內算對）。' : '三種題型：看光路圖判斷屈光狀態（含五型散光）；給遠點距離選矯正度數；給屈光度與調節幅度算近點。鏡片都當作貼在角膜上。'}答錯的題目會自動記進錯題本；在「錯題」範圍答對一次會減一筆。題數多於題目種類時，同一題會再出一次。</p></div>`;
+      <p style="margin:0;font-size:14px;color:var(--muted)">${rxv ? '四種題型：正負柱鏡互換、算 spherical equivalent、vertex distance 換算（取到 0.25）、用 Prentice’s rule 算稜鏡量與底的方向。' : ret ? '三種題型：看反光動向選下一步；給中和用的鏡片與工作距離算淨處方；自己用試鏡片把病人兩條子午線都中和（誤差 ±0.25 D 內算對）。' : '三種題型：看光路圖判斷屈光狀態（含五型散光）；給遠點距離選矯正度數；給屈光度與調節幅度算近點。鏡片都當作貼在角膜上。'}答錯的題目會自動記進錯題本；在「錯題」範圍答對一次會減一筆。題數多於題目種類時，同一題會再出一次。</p></div>`;
   }
   if (q.phase === 'done') {
     const wr = q.log.filter(x => !x.ok);
-    return `<div class="qz"><div class="eyebrow">測驗結果</div><div class="score">${q.score}<span style="font-size:22px;color:var(--muted)"> / ${q.items.length}</span></div>
+    return `<div class="qz"><div class="eyebrow">測驗結果</div><div class="score">${q.score}<span style="font-size:20px;color:var(--muted)"> / ${q.items.length}</span></div>
       ${wr.length ? `<div class="sec"><h3>這次答錯</h3><div class="wl">${wr.map(x => `<button type="button" data-go="${x.key}"><span>${keyLabel(x.key)}</span><span>再看一次</span></button>`).join('')}</div></div>` : '<p style="margin:0">全對。</p>'}
       <div class="row"><button type="button" class="btn primary" id="q-again">再來一輪</button><button type="button" class="btn" id="q-setup">改設定</button><button type="button" class="btn" id="q-learn">回到學習</button></div></div>`;
   }
@@ -1035,7 +1035,7 @@ function openSheet(id) { const sh = $(id); sh.hidden = false; const f = sh.query
 function closeSheets() { document.querySelectorAll('.sheet').forEach(x => x.hidden = true); }
 function renderWrong() {
   const w = store.get().wrong, ids = Object.keys(w).filter(keyValid).sort((a, b) => w[b] - w[a]);
-  $('#wrong-body').innerHTML = ids.length ? `<div class="wl" style="padding-top:12px">${ids.map(k => `<button type="button" data-go="${k}"><span>${keyLabel(k)}</span><span>× ${w[k]}</span></button>`).join('')}</div>` : `<p style="color:var(--muted);padding-top:12px">目前沒有錯題。測驗答錯的題目會自動記在這裡（只存在這個瀏覽器）。</p>`;
+  $('#wrong-body').innerHTML = ids.length ? `<div class="wl" style="padding-top:12px">${ids.map(k => `<button type="button" data-go="${k}"><span>${keyLabel(k)}</span><span>× ${w[k]}</span></button>`).join('')}</div>` : `<p style="margin:0;color:var(--muted);padding-top:12px">目前沒有錯題。測驗答錯的題目會自動記在這裡（只存在這個瀏覽器）。</p>`;
   const here = ids.filter(k => keyView(k) === st.view).length;
   $('#w-practice').disabled = !here;
   $('#w-practice').textContent = `練習這個分頁的錯題（${here}）`;
