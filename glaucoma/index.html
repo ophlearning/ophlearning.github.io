@@ -50,58 +50,58 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1440px;margin:0 auto;padding-inline:20px;padding-block:14px 40px;display:flex;flex-direction:column;gap:14px}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:16px;padding-block:16px 32px;display:flex;flex-direction:column;gap:16px}
 
 /* header */
-.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;min-width:0}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap;min-width:0}
 .brand h1{margin:0;font-family:var(--f-title);font-weight:600;font-size:28px;letter-spacing:.04em;line-height:1.1}
-.brand .sub{font-family:var(--f-display);font-style:italic;color:var(--muted);font-size:15px}
-.brand .editor{font-size:13.5px;color:var(--ink-2);letter-spacing:.03em;padding-left:14px;border-left:1px solid var(--line-2);white-space:nowrap}
-.brand .editor .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.brand .sub{font-family:var(--f-display);font-style:italic;color:var(--muted);font-size:14px}
+.brand .editor{font-size:14px;color:var(--ink-2);letter-spacing:.03em;padding-left:16px;border-left:1px solid var(--line-2);white-space:nowrap}
+.brand .editor .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:8px}
 .top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
-.seg button{border:0;background:transparent;padding:5px 14px;border-radius:999px;cursor:pointer;color:var(--ink-2);font-size:14px;white-space:nowrap}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:4px 12px;border-radius:999px;cursor:pointer;color:var(--ink-2);font-size:14px;white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.btn{border:1px solid var(--line-2);background:var(--surface);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn{border:1px solid var(--line-2);background:var(--surface);padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--ink-2);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .btn:hover{border-color:var(--accent);color:var(--ink)}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn .ct{font-family:var(--f-mono);font-size:12px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 7px}
+.btn .ct{font-family:var(--f-mono);font-size:12px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 8px}
 
 /* view tabs */
 .tabs{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-end}
-.tab{border:0;background:transparent;padding:8px 14px 9px;cursor:pointer;color:var(--muted);font-size:15px;border-bottom:2px solid transparent;display:flex;align-items:baseline;gap:8px}
-.tab .en{font-family:var(--f-display);font-style:italic;font-size:13px;opacity:.85}
+.tab{border:0;background:transparent;padding:8px 16px 8px;cursor:pointer;color:var(--muted);font-size:14px;border-bottom:2px solid transparent;display:flex;align-items:baseline;gap:8px}
+.tab .en{font-family:var(--f-display);font-style:italic;font-size:14px;opacity:.85}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:500}
 .tabs-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 
 /* work area */
 .work{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
 .stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-width:0}
-.stage-bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
+.stage-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
 .stage-bar .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tog{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);cursor:pointer;border:1px solid var(--line-2);border-radius:999px;padding:4px 11px;background:var(--surface);user-select:none}
+.tog{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);cursor:pointer;border:1px solid var(--line-2);border-radius:999px;padding:8px 12px;background:var(--surface);user-select:none}
 .tog input{accent-color:var(--accent);margin:0}
-.hint{font-size:13px;color:var(--muted)}
+.hint{font-size:14px;color:var(--muted)}
 .fig{background:var(--fig-bg);position:relative;overflow-x:auto}
 .fig svg{display:block;width:100%;height:auto;min-width:560px;max-height:calc(100vh - 150px)}
-.cap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-.cap .ori{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.02em}
+.cap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding:8px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.cap .ori{font-family:var(--f-mono);font-size:12px;letter-spacing:.02em}
 .selbar{display:none}
-@media (max-width:1080px){.selbar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-top:1px solid var(--line);background:var(--accent-soft);font-size:14px}}
-.extra{padding:12px 14px;border-top:1px solid var(--line)}
+@media (max-width:1080px){.selbar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;border-top:1px solid var(--line);background:var(--accent-soft);font-size:14px}}
+.extra{padding:12px 16px;border-top:1px solid var(--line)}
 .extra:empty{display:none}
-.index{padding:10px 14px 14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px}
-.index .lbl{width:100%;font-size:11.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
-.chip{border:1px solid var(--line-2);background:var(--surface-2);border-radius:6px;padding:3px 9px;font-size:12.5px;cursor:pointer;color:var(--ink-2);line-height:1.4}
+.index{padding:12px 16px 16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+.index .lbl{width:100%;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.chip{border:1px solid var(--line-2);background:var(--surface-2);border-radius:6px;padding:4px 8px;font-size:14px;cursor:pointer;color:var(--ink-2);line-height:1.4}
 .chip:hover{border-color:var(--accent);color:var(--ink)}
 .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
-.chip i{font-family:var(--f-display);font-size:12.5px}
+.chip i{font-family:var(--f-display);font-size:14px}
 
 /* figure: anatomy classes from the eye atlas */
 .fig text{font-family:var(--f-display);fill:var(--ink)}
@@ -185,8 +185,8 @@ a{color:var(--accent)}
 .gdeg{font-family:var(--f-mono)!important;font-size:17px;fill:var(--accent)!important;paint-order:stroke;stroke:var(--fig-bg);stroke-width:4px}
 .gmk{fill:var(--hl);stroke:var(--fig-bg);stroke-width:2}
 .tbl{overflow-x:auto;max-width:100%}
-.tbl table{border-collapse:collapse;font-size:13px;width:100%}
-.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.tbl table{border-collapse:collapse;font-size:14px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
 .tbl th{font-weight:500;color:var(--muted);font-size:12px}
 .tbl tr.on td{background:var(--accent-soft)}
 .tbl th.hc{color:var(--accent)}
@@ -214,93 +214,96 @@ a{color:var(--accent)}
 .dlad.z1{fill:var(--ok)}.dlad.z2{fill:var(--warn)}.dlad.z3{fill:var(--bad)}
 .fig .dladt{font-family:var(--f-mono);font-size:15px;font-weight:500}
 .fig .dladt.on{fill:var(--surface)}
-.zd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.zd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
 .zd.z1{background:var(--ok)}.zd.z2{background:var(--warn)}.zd.z3{background:var(--bad)}
 
 /* side panel */
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px);overflow:auto;min-width:0}
-.card{padding:18px 20px 22px;display:flex;flex-direction:column;gap:14px}
-.eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.card h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:27px;line-height:1.15;text-wrap:balance}
-.card .zh{margin:-8px 0 0;font-size:17px;font-weight:500;color:var(--ink-2)}
-.card .def{margin:0;font-size:15px;color:var(--ink)}
-.sec h3{margin:0 0 6px;font-size:12px;letter-spacing:.1em;color:var(--accent);font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.card{padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.15;text-wrap:balance}
+.card .zh{margin:-8px 0 0;font-size:20px;font-weight:500;color:var(--ink-2)}
+.card .def{margin:0;font-size:16px;color:var(--ink)}
+.sec h3{margin:0 0 8px;font-size:12px;letter-spacing:.1em;color:var(--accent);font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .sec h3::after{content:"";flex:1;height:1px;background:var(--line)}
-.sec ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
-.sec li{font-size:14.2px;line-height:1.55}
+.sec ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:8px}
+.sec li{font-size:14px;line-height:1.55}
 .sec li::marker{color:var(--line-2)}
-.sec .src{font-size:12.5px;color:var(--muted)}
-sup.s{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);margin-left:2px}
-.verdict{border-radius:8px;padding:10px 12px;font-size:14px;background:var(--accent-soft);display:flex;flex-wrap:wrap;gap:4px 14px}
+.sec .src{font-size:12px;color:var(--muted)}
+sup.s{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-left:4px}
+.verdict{border-radius:8px;padding:12px 12px;font-size:14px;background:var(--accent-soft);display:flex;flex-wrap:wrap;gap:4px 16px}
 .ar{font-family:var(--f-mono);font-weight:500;color:var(--muted)}
 .ar.up{color:var(--up)}
 .ar.dn{color:var(--dn)}
-.dl{display:flex;flex-direction:column;gap:6px}
-.dl button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:14px}
+.dl{display:flex;flex-direction:column;gap:8px}
+.dl button{display:flex;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:14px}
 .dl button:hover{border-color:var(--accent)}
 
 /* quiz */
-.qz{padding:18px 20px 22px;display:flex;flex-direction:column;gap:14px}
+.qz{padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px}
 .qz h2{margin:0;font-size:20px}
 .qz .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.qz .lbl{font-size:12.5px;color:var(--muted);width:100%}
-.prog{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.qz .lbl{font-size:12px;color:var(--muted);width:100%}
+.prog{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent)}
-.prompt{border:1px solid var(--line-2);border-radius:var(--r);padding:14px 16px;background:var(--surface-2)}
+.prompt{border:1px solid var(--line-2);border-radius:var(--r);padding:16px 16px;background:var(--surface-2)}
 .prompt .k{font-size:12px;color:var(--muted);letter-spacing:.06em}
-.prompt .q{font-size:18px;font-weight:500;margin-top:4px}
-.fb{border-radius:8px;padding:10px 12px;font-size:14px}
+.prompt .q{font-size:20px;font-weight:500;margin-top:4px}
+.fb{border-radius:8px;padding:12px 12px;font-size:14px}
 .fb.ok{background:var(--ok-soft)}
 .fb.bad{background:var(--bad-soft)}
 .fb b{font-weight:600}
-.score{font-family:var(--f-display);font-size:44px;line-height:1;font-weight:600}
-.wl{display:flex;flex-direction:column;gap:6px}
-.wl button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:14px}
+.score{font-family:var(--f-display);font-size:40px;line-height:1;font-weight:600}
+.wl{display:flex;flex-direction:column;gap:8px}
+.wl button{display:flex;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:14px}
 .wl button span:last-child{font-family:var(--f-mono);font-size:12px;color:var(--bad)}
 .opts{display:flex;flex-direction:column;gap:8px}
-.opt{text-align:left;border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:14.5px}
+.opt{text-align:left;border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:12px 16px;cursor:pointer;font-size:14px}
 .opt:hover{border-color:var(--accent)}
 .opt i{font-family:var(--f-display);color:var(--muted)}
 .opt.ok{border-color:var(--ok);background:var(--ok-soft)}
 .opt.bad{border-color:var(--bad);background:var(--bad-soft)}
 
 /* sheets */
-.sheet{position:fixed;inset:0;z-index:20;background:rgba(18,14,30,.42);display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 24px) 16px 24px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(18,14,30,.42);display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top,0) + 24px) 16px 24px}
 .sheet .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;width:min(560px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;overflow:hidden}
-.sheet .hd{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.sheet .hd h2{margin:0;font-size:19px}
-.sheet .bd{overflow:auto;padding:4px 18px 18px}
+.sheet .hd{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:16px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sheet .hd h2{margin:0;font-size:20px}
+.sheet .bd{overflow:auto;padding:4px 16px 16px}
 
 /* extras: insets + Goldmann */
 .xh{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.xrow{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-start}
+.rstat{margin:16px 0}
+.sl input[type=range]{margin:0 0 0 4px}
+.xrow{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start}
 .ins{flex:1 1 300px;min-width:min(300px,100%)}
 .ins svg{display:block;width:100%;max-width:460px;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--fig-bg)}
 .ins text{font-family:var(--f-body);font-size:11px;fill:var(--ink-2)}
-.ins p{margin:6px 0 0;font-size:13px;color:var(--ink-2);max-width:460px}
-.gold{font-family:var(--f-mono);font-size:19px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:4px 0 8px}
-.gold .tm{display:inline-flex;align-items:baseline;gap:3px}
-.gold .ar{font-size:15px}
-.gl{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--ink-2)}
+.ins p{margin:8px 0 0;font-size:14px;color:var(--ink-2);max-width:460px}
+.gold{font-family:var(--f-mono);font-size:20px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:4px 0 8px}
+.gold .tm{display:inline-flex;align-items:baseline;gap:4px}
+.gold .ar{font-size:16px}
+.gl{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--ink-2)}
 .gl b{font-family:var(--f-mono);font-weight:500;color:var(--ink)}
-.foot{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;max-width:110ch}
+.foot{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px;max-width:110ch}
 .foot b{color:var(--ink-2);font-weight:500}
 .foot a{color:var(--ink-2)}
 
 @media (max-width: 1080px){ .work{grid-template-columns:minmax(0,1fr)} .panel{position:static;max-height:none} .fig svg{max-height:none} }
 @media (max-width: 700px){ .duo,.duo.eq{grid-template-columns:1fr} }
 @media (max-width: 560px){
+  .tbl th,.tbl td{padding-left:4px;padding-right:4px}
   .wrap{padding-inline:16px}
-  .brand h1{font-size:23px}
+  .brand h1{font-size:24px}
   .brand .editor{padding-left:0;border-left:0;width:100%}
-  .tab{padding:7px 10px 8px;font-size:14px}
+  .tab{padding:8px;font-size:14px}
   .tab .en{display:none}
   .fig svg{min-width:0}
   .lab text{font-size:19px;stroke-width:4.5px}
   .lab.note text{font-size:19px}
-  .seg button{padding:5px 10px}
-  .gold{font-size:17px}
+  .seg button{padding:4px 8px}
+  .gold{font-size:16px}
   .gdeg{font-size:26px}
   .vtitle{font-size:17px}
   .vclk{font-size:16px}
@@ -1095,14 +1098,14 @@ function gonExtra() {
     <div class="sl"><span class="xh" style="margin:0">Iris 形狀（Spaeth）</span><div class="seg">${Object.keys(SP_CFG).map(c => `<button type="button" data-gcfg="${c}" aria-pressed="${st.gCfg === c}">${c} ${SP_CFG[c][1]}</button>`).join('')}</div></div>
     <div class="sl"><span class="xh" style="margin:0">後段 TM 色素（0–4）</span><div class="seg">${[0, 1, 2, 3, 4].map(p => `<button type="button" data-gpig="${p}" aria-pressed="${st.gPig === p}">${p}</button>`).join('')}</div></div></div>
     <p class="rstat" style="margin-top:12px">拖拉角度時，插入點回到「依角度」的典型對應；下方的例子另外指定插入點與壓迫後的樣子。</p>
-    <div class="xh" style="margin-top:14px">Shaffer 分級${s('S23', 'S24')}</div>
+    <div class="xh" style="margin-top:16px">Shaffer 分級${s('S23', 'S24')}</div>
     <div class="tbl"><table><thead><tr><th>Grade</th><th>角度</th><th>看得到的結構</th><th>關閉的可能</th></tr></thead><tbody>${GSH_ORDER.map(row).join('')}</tbody></table></div>
-    <p class="rstat" style="font-size:13px;color:var(--muted)">Grade 3 的下限 Kanski 寫 25°、EyeWiki 寫 20°，文獻不一；grade 2、1 文獻只給 20°、10°，中間的角度本頁取最接近的一級。</p>`;
+    <p class="rstat" style="font-size:14px;color:var(--muted)">Grade 3 的下限 Kanski 寫 25°、EyeWiki 寫 20°，文獻不一；grade 2、1 文獻只給 20°、10°，中間的角度本頁取最接近的一級。</p>`;
 }
 function gonCard() {
   const G = gEval(gonState()), n = VIS_OF[G.vis];
   const seen = BANDS.filter((b, i) => i < n).map(b => b[1]), hid = BANDS.filter((b, i) => i >= n).map(b => b[1]);
-  const sp = G.spaeth ? `<b style="font-family:var(--f-mono);font-size:18px">${G.spaeth}</b>` : '插入點看不到，無法記';
+  const sp = G.spaeth ? `<b style="font-family:var(--f-mono);font-size:20px">${G.spaeth}</b>` : '插入點看不到，無法記';
   const parts = [];
   if (G.spaeth) {
     const L1 = LET(G.app), L2 = G.tru ? LET(G.tru) : null;
@@ -1568,13 +1571,13 @@ function discFig() {
 function discExtra() {
   if (st.dSub === 'size') return `<div class="xrow">${dSl('dx-a', '視盤 A 垂直直徑', 1.2, 2.4, 0.05, st.zA, fMm)}${dSl('dx-b', '視盤 B 垂直直徑', 1.2, 2.4, 0.05, st.zB, fMm)}${dSl('dx-cd', '兩個共同的 C/D', 0, 0.9, 0.05, st.zCd, v => (+v).toFixed(2))}</div>
     <div class="tbl" id="dx-tbl" style="margin-top:12px">${szTbl()}</div>
-    <p class="rstat" style="font-size:13px;color:var(--muted)">直徑是垂直直徑；「平均 C/D」是同樣大小的正常視盤的平均，用 Garway-Heath 1998 摘要的公式${s('S43')}；原文的圖只畫到 2.2 mm，更大的視盤不外推。</p>`;
+    <p class="rstat" style="font-size:14px;color:var(--muted)">直徑是垂直直徑；「平均 C/D」是同樣大小的正常視盤的平均，用 Garway-Heath 1998 摘要的公式${s('S43')}；原文的圖只畫到 2.2 mm，更大的視盤不外推。</p>`;
   if (st.dSub === 'ddls') {
     const c = ddCfg();
     return `<div class="xrow">${dSl('dx-dd', '視盤垂直直徑', 1.2, 2.6, 0.05, c.dd, fMm)}${dSl('dx-q', '最窄處 rim/disc 比', 0.01, 0.5, 0.01, c.q, qLab)}${dSl('dx-ang', 'Rim 消失的範圍', 0, 360, 5, c.ang, v => `${v}°`)}
       <div class="sl"><span class="xh" style="margin:0">最窄或消失的位置</span><div class="seg">${DLOC.map(([hr, t]) => `<button type="button" data-dloc="${hr}" aria-pressed="${st.ddLoc === hr}">${t}</button>`).join('')}</div></div></div>
       <p class="rstat">拖「最窄處 rim/disc 比」時，rim 消失的範圍會歸零；rim 消失的範圍大於 0 時，最窄處就是 0。</p>
-      <div class="xh" style="margin-top:14px">DDLS：最窄的 rim/disc 比，或 rim 消失的範圍${s('S46', 'S47')}</div><div class="tbl" id="dx-tbl">${ddTblHTML()}</div>`;
+      <div class="xh" style="margin-top:16px">DDLS：最窄的 rim/disc 比，或 rim 消失的範圍${s('S46', 'S47')}</div><div class="tbl" id="dx-tbl">${ddTblHTML()}</div>`;
   }
   return `<div class="xrow">${['I', 'S', 'N', 'T'].map(k => dSl('dx-' + k, INAME[k], 0.05, 0.6, 0.01, st.dW[k], fMm)).join('')}</div>
     <p class="rstat">拖拉條改的是 12、3、6、9 點鐘的 rim 寬度（Harizman 的量法${s('S36')}）；四點之間平滑連接，是示意。視盤固定在 Jonas 1988 的平均大小${s('S35')}。</p>`;
@@ -1697,7 +1700,7 @@ function renderExtra() {
   const an = anatOf(st.drug);
   $('#extra').innerHTML = `<div class="xrow"><div class="ins"><div class="xh">TM 與 Schlemm canal 放大（示意）</div>${tmInset(an)}<p>由 AC 往外：uveal、corneoscleral、juxtacanalicular（JCT）三層，再到 Schlemm canal 內壁的 giant vacuoles；正常阻力主要在 JCT${s('S16', 'S20')}。${st.drug === 'pilo' ? 'Pilocarpine：網眼整體被撐開、Schlemm canal 擴張。' : st.drug === 'rock' ? 'Netarsudil：JCT 空隙變寬、giant vacuoles 變多（摘除眼灌流的觀察）。' : st.drug === 'lbn' ? 'Latanoprostene bunod：NO 讓 TM 細胞放鬆。' : ''}</p></div>
     <div class="ins"><div class="xh">Ciliary muscle 肌束放大（示意）</div>${cmInset(an)}<p>綠色虛線＝肌束之間的空隙，也就是 uveoscleral 路徑${s('S16')}。${an.cmGap > 0 ? '這類藥讓空隙變寬（細胞外基質重塑）。' : an.cmGap < 0 ? 'Pilocarpine：肌肉收縮、空隙變窄。' : ''}</p></div></div>
-    <div style="margin-top:14px">${goldHTML(st.drug)}</div>`;
+    <div style="margin-top:16px">${goldHTML(st.drug)}</div>`;
 }
 function renderIndex() {
   const ix = $('#index');
@@ -1784,11 +1787,11 @@ function quizHTML() {
       <div class="row"><span class="lbl">題型</span><div class="seg">${QTV[st.view].map(([k, t]) => opt('type', k, t)).join('')}${opt('type', 'mix', '混合')}</div></div>
       <div class="row"><span class="lbl">題數</span><div class="seg">${opt('total', 10, '10')}${opt('total', 20, '20')}</div></div>
       <div class="row"><button type="button" class="btn primary" id="q-start">開始</button></div>
-      <p style="margin:0;font-size:13px;color:var(--muted)">${gv ? '三種題型：看鏡下示意（不壓迫、正視）判斷 Shaffer 分級；給角度換算 Shaffer；讀 Spaeth 記法 (B)D30P1 的每一部分。' : st.view === 'disc' ? '三種題型：看右眼視盤 12、3、6、9 點鐘的 rim（藍色量尺），判斷 ISNT 哪一條不成立（相等算符合）；給視盤垂直直徑與同心 cup 的 C/D，換算 DDLS；給最窄的 rim/disc 比或 rim 消失的範圍，選 DDLS。DDLS 的選項會包含「忘了看視盤大小」的答案。' : st.view === 'vf' ? '兩種題型：看 24-2 視野缺損，在視盤旁的鐘點環點出受損的鐘點（點到任何一個對應的鐘點都算對）；看 OCT 上變薄的鐘點，選最可能的視野缺損型態（選項裡不會有對到相同鐘點的型態）。' : '兩種題型：看圖上哪些部位在變、往哪個方向（標籤會隱藏），猜是哪一類藥；給作用部位、機轉或特徵副作用選藥。圖上看起來一樣的兩類（beta-blocker 與 CAI、prostaglandin 與 latanoprostene bunod）不會同時出現在選項裡。'}答錯的題目會自動記進錯題本；在「錯題」範圍答對一次會減一筆。題數多於題目種類時，同一題會再出一次。</p></div>`;
+      <p style="margin:0;font-size:14px;color:var(--muted)">${gv ? '三種題型：看鏡下示意（不壓迫、正視）判斷 Shaffer 分級；給角度換算 Shaffer；讀 Spaeth 記法 (B)D30P1 的每一部分。' : st.view === 'disc' ? '三種題型：看右眼視盤 12、3、6、9 點鐘的 rim（藍色量尺），判斷 ISNT 哪一條不成立（相等算符合）；給視盤垂直直徑與同心 cup 的 C/D，換算 DDLS；給最窄的 rim/disc 比或 rim 消失的範圍，選 DDLS。DDLS 的選項會包含「忘了看視盤大小」的答案。' : st.view === 'vf' ? '兩種題型：看 24-2 視野缺損，在視盤旁的鐘點環點出受損的鐘點（點到任何一個對應的鐘點都算對）；看 OCT 上變薄的鐘點，選最可能的視野缺損型態（選項裡不會有對到相同鐘點的型態）。' : '兩種題型：看圖上哪些部位在變、往哪個方向（標籤會隱藏），猜是哪一類藥；給作用部位、機轉或特徵副作用選藥。圖上看起來一樣的兩類（beta-blocker 與 CAI、prostaglandin 與 latanoprostene bunod）不會同時出現在選項裡。'}答錯的題目會自動記進錯題本；在「錯題」範圍答對一次會減一筆。題數多於題目種類時，同一題會再出一次。</p></div>`;
   }
   if (q.phase === 'done') {
     const wr = q.log.filter(x => !x.ok);
-    return `<div class="qz"><div class="eyebrow">測驗結果</div><div class="score">${q.score}<span style="font-size:22px;color:var(--muted)"> / ${q.items.length}</span></div>
+    return `<div class="qz"><div class="eyebrow">測驗結果</div><div class="score">${q.score}<span style="font-size:20px;color:var(--muted)"> / ${q.items.length}</span></div>
       ${wr.length ? `<div class="sec"><h3>這次答錯</h3><div class="wl">${wr.map(x => `<button type="button" data-go="${x.key}"><span>${keyLabel(x.key)}</span><span>再看一次</span></button>`).join('')}</div></div>` : '<p style="margin:0">全對。</p>'}
       <div class="row"><button type="button" class="btn primary" id="q-again">再來一輪</button><button type="button" class="btn" id="q-setup">改設定</button><button type="button" class="btn" id="q-learn">回到學習</button></div></div>`;
   }
@@ -1862,7 +1865,7 @@ function openSheet(id) { const sh = $(id); sh.hidden = false; const f = sh.query
 function closeSheets() { document.querySelectorAll('.sheet').forEach(x => x.hidden = true); }
 function renderWrong() {
   const w = store.get().wrong, ids = Object.keys(w).filter(keyValid).sort((a, b) => w[b] - w[a]);
-  $('#wrong-body').innerHTML = ids.length ? `<div class="wl" style="padding-top:12px">${ids.map(k => `<button type="button" data-go="${k}"><span>${keyLabel(k)}</span><span>× ${w[k]}</span></button>`).join('')}</div>` : `<p style="color:var(--muted);padding-top:12px">目前沒有錯題。測驗答錯的題目會自動記在這裡（只存在這個瀏覽器）。</p>`;
+  $('#wrong-body').innerHTML = ids.length ? `<div class="wl" style="padding-top:12px">${ids.map(k => `<button type="button" data-go="${k}"><span>${keyLabel(k)}</span><span>× ${w[k]}</span></button>`).join('')}</div>` : `<p style="margin:0;color:var(--muted);padding-top:12px">目前沒有錯題。測驗答錯的題目會自動記在這裡（只存在這個瀏覽器）。</p>`;
   const here = ids.filter(k => keyView(k) === st.view).length;
   $('#w-practice').disabled = !here;
   $('#w-practice').textContent = `練習這個分頁的錯題（${here}）`;
